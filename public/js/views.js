@@ -70,7 +70,7 @@ function teacherDashboard(d) {
     ${cardTight('未入力の授業記録', unrec, `<a class="btn sm primary" href="#/records/new">授業記録を作成</a>`)}
     ${cardTight('欠席した生徒（最近）', absent)}
     ${cardTight('教室からのお知らせ', notices, unreadBadge(d.unreadNotices))}
-    ${card('メッセージ ／ 補習予約', `<div class="row between"><span>未読メッセージ <b>${(d.pending && d.pending.unreadMessages) || 0}</b> 件</span><a class="btn sm" href="#/messages">メッセージを開く</a></div><p class="muted small" style="margin:8px 0 0">補習予約はフェーズ3で有効化します。</p>`)}
+    ${card('メッセージ ／ 補習予約', `<div class="row between"><span>未読メッセージ <b>${(d.pending && d.pending.unreadMessages) || 0}</b> 件</span><a class="btn sm" href="#/messages">メッセージを開く</a></div><div class="row between" style="margin-top:8px"><span>補習予約（自分の枠） <b>${(d.pending && d.pending.supplementary) || 0}</b> 件</span><a class="btn sm" href="#/supplementary">補習枠を管理</a></div>`)}
   `;
   return { html, mount: bindRowNav };
 }
@@ -117,7 +117,7 @@ function studentDashboard(d, ctx) {
     </div>
     ${cardTight('欠席した授業の記録', absent)}
     ${cardTight('塾からのお知らせ', noticeList(d.notices), unreadBadge(d.unreadNotices))}
-    ${card('メッセージ ／ 補習予約', `<div class="row between"><span>未読メッセージ <b>${(d.pending && d.pending.unreadMessages) || 0}</b> 件</span><a class="btn sm" href="#/messages">メッセージを開く</a></div><p class="muted small" style="margin:8px 0 0">補習予約はフェーズ3で有効化します。</p>`)}
+    ${card('メッセージ ／ 補習予約', `<div class="row between"><span>未読メッセージ <b>${(d.pending && d.pending.unreadMessages) || 0}</b> 件</span><a class="btn sm" href="#/messages">メッセージを開く</a></div><div class="row between" style="margin-top:8px"><span>補習（振替）予約 <b>${(d.pending && d.pending.supplementary) || 0}</b> 件</span><a class="btn sm primary" href="#/supplementary">補習を予約</a></div>`)}
   `;
   return { html, mount: bindRowNav };
 }
@@ -144,7 +144,7 @@ function adminDashboard(d) {
         `<span class="muted small">出勤 ${d.workingTeachers.length}名・平均 ${d.loadAvg} コマ</span>`)}
     </div>
     <div class="grid-3">
-      ${card('未確定の補習予約', `<div class="v" style="font-size:22px;font-weight:700">—</div>${pendingNote()}`)}
+      ${card('今後の補習予約', `<div class="v" style="font-size:22px;font-weight:700">${d.pending && d.pending.supplementary != null ? d.pending.supplementary : '—'}</div><div class="muted small">確定済みの件数</div><div style="margin-top:8px"><a class="btn sm" href="#/supplementary">補習枠を管理</a></div>`)}
       ${card('未対応の相談', `<div class="v" style="font-size:22px;font-weight:700">${d.openConsultations != null ? d.openConsultations : '—'}</div><div class="muted small">未確認 ${d.unconfirmedConsultations || 0} 件</div><div style="margin-top:8px"><a class="btn sm" href="#/consultations">相談管理へ</a></div>`)}
       ${card('時間割上の警告', `<div class="v" style="font-size:22px;font-weight:700">—</div>${pendingNote()}`)}
     </div>
@@ -871,6 +871,227 @@ export async function messageThread(ctx) {
 }
 
 // ==================================================================
+// 質問・相談トップ（入口）
+// ==================================================================
+export async function hub(ctx) {
+  const html = `
+    <p class="muted small" style="margin:0 0 4px">知りたいことに合わせて選んでください。</p>
+    <div class="grid-2">
+      <a class="hub-card" href="#/questions">
+        <div class="hub-icon">？</div>
+        <div class="hub-title">勉強の質問</div>
+        <div class="hub-desc muted">授業・宿題・学校の課題・参考書などで分からないところを、講師に質問できます。</div>
+      </a>
+      <a class="hub-card" href="#/consultations">
+        <div class="hub-icon">！</div>
+        <div class="hub-title">困りごとの相談</div>
+        <div class="hub-desc muted">授業・講師・教室・人間関係・塾の運営などについて相談できます。内容は担当者だけが確認します。</div>
+      </a>
+    </div>`;
+  return { html };
+}
+
+// ==================================================================
+// 勉強の質問
+// ==================================================================
+const Q_STATUS_CLASS = { '回答待ち': 'warn', '講師確認中': 'info', '回答あり': 'ok', '追加確認中': 'warn', '解決済み': 'neutral' };
+function qStatusBadge(s) { return `<span class="badge ${Q_STATUS_CLASS[s] || 'neutral'}">${h(s)}</span>`; }
+function attHtml(atts) {
+  if (!atts || !atts.length) return '';
+  return `<div class="msg-atts">${atts.map((a) => a.mime === 'application/pdf'
+    ? `<a class="msg-att-pdf" href="${a.dataUrl}" download="${h(a.name)}">📄 ${h(a.name)}（PDF）</a>`
+    : `<a href="${a.dataUrl}" download="${h(a.name)}"><img class="msg-att-img" src="${a.dataUrl}" alt="${h(a.name)}"></a>`).join('')}</div>`;
+}
+function bindGo(root) { root.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', () => { location.hash = el.getAttribute('data-go'); })); }
+const qGuide = '<div class="callout">分からない問題を質問できます。生活上の悩みや教室への相談は「困りごとの相談」からお願いします。</div>';
+
+export async function questions(ctx) {
+  const data = await api.get('/api/questions');
+  if (data.isAdmin) return adminQuestions(data);
+  if (data.role === 'teacher') return teacherQuestions(data);
+  return studentQuestions(data);
+}
+
+function tabbedTable(headHtml, tabNames, groupsFn, rowFn, cols) {
+  const tabHtml = tabNames.map((s, i) => `<button class="tab${i === 0 ? ' active' : ''}" data-f="${h(s)}">${h(s)}<span class="count">${(groupsFn(s) || []).length}</span></button>`).join('');
+  const html = `<section class="card">
+      <div class="card-head"><h3>勉強の質問</h3>${headHtml || ''}</div>
+      <div class="tabs" id="q-tabs">${tabHtml}</div>
+      <div class="card-body tight"><div class="table-wrap"><table class="tbl"><thead><tr>${cols}</tr></thead><tbody id="q-body"></tbody></table></div></div>
+    </section>`;
+  const colspan = (cols.match(/<th/g) || []).length;
+  function render(root, f) {
+    const list = groupsFn(f) || [];
+    const b = root.querySelector('#q-body');
+    b.innerHTML = list.length ? list.map(rowFn).join('') : `<tr><td colspan="${colspan}" class="muted" style="padding:20px">該当する質問はありません。</td></tr>`;
+    bindGo(b);
+  }
+  return {
+    html,
+    mount: (root) => {
+      render(root, tabNames[0]);
+      root.querySelectorAll('#q-tabs .tab').forEach((t) => t.addEventListener('click', () => {
+        root.querySelectorAll('#q-tabs .tab').forEach((x) => x.classList.remove('active'));
+        t.classList.add('active'); render(root, t.getAttribute('data-f'));
+      }));
+    },
+  };
+}
+
+function studentQuestions(data) {
+  const isStudent = data.role === 'student';
+  const rowFn = (q) => `<tr class="clickable" data-go="#/questions/${q.id}"><td>${h(q.subject)}</td><td>${h(q.title)} ${q.unread ? '<span class="unread-badge">' + q.unread + '</span>' : ''}</td><td>${fmtDateTime(q.createdAt)}</td><td>${q.assignedTeacherName ? h(q.assignedTeacherName) : '<span class="muted">未定</span>'}</td><td>${qStatusBadge(q.status)}</td></tr>`;
+  const tabNames = ['すべて', ...data.statuses];
+  const groupsFn = (f) => (f === 'すべて' ? data.questions : data.questions.filter((q) => q.status === f));
+  const head = isStudent ? '<a class="btn sm primary" href="#/questions/new">質問する</a>' : '';
+  const built = tabbedTable(head, tabNames, groupsFn, rowFn, '<th>教科</th><th>タイトル</th><th>投稿日時</th><th>担当講師</th><th>状態</th>');
+  return { html: `${qGuide}${built.html}`, mount: built.mount };
+}
+
+function teacherQuestions(data) {
+  const qs = data.questions;
+  const groups = {
+    '対応可能': qs.filter((q) => q.claimable),
+    '担当中': qs.filter((q) => q.mine && q.status !== '解決済み'),
+    '追加質問': qs.filter((q) => q.mine && q.status === '追加確認中'),
+    '解決済み': qs.filter((q) => q.mine && q.status === '解決済み'),
+  };
+  const rowFn = (q) => `<tr class="clickable" data-go="#/questions/${q.id}"><td>${h(q.subject)}</td><td>${h(q.title)} ${q.unread ? '<span class="unread-badge">' + q.unread + '</span>' : ''}</td><td>${h(q.studentName || '')}</td><td>${fmtDateTime(q.createdAt)}</td><td>${qStatusBadge(q.status)}</td></tr>`;
+  const built = tabbedTable('', Object.keys(groups), (f) => groups[f], rowFn, '<th>教科</th><th>タイトル</th><th>生徒</th><th>投稿日時</th><th>状態</th>');
+  return built;
+}
+
+function adminQuestions(data) {
+  const filters = `<form id="qfilter" class="filters">
+      <div class="field"><label>状態</label><select name="status"><option value="">すべて</option>${options(data.statuses, '')}</select></div>
+      <div class="field"><label>教科</label><select name="subject"><option value="">すべて</option>${options(data.subjects, '')}</select></div>
+      <div class="field"><label>担当講師</label><select name="teacher"><option value="">すべて</option>${options(data.teachers || [], '', 'id', (t) => t.name)}</select></div>
+      <button class="btn" type="submit">絞り込む</button></form>`;
+  const rowFn = (q) => `<tr class="clickable" data-go="#/questions/${q.id}"><td>${h(q.number)}</td><td>${h(q.subject)}</td><td>${h(q.title)}</td><td>${h(q.studentName || '')}</td><td>${q.assignedTeacherName ? h(q.assignedTeacherName) : '<span class="muted">未定</span>'}</td><td>${qStatusBadge(q.status)}</td><td>${fmtDateTime(q.updatedAt)}</td></tr>`;
+  async function load(root, params) {
+    const qs = new URLSearchParams(params || {}).toString();
+    const d = await api.get('/api/questions' + (qs ? '?' + qs : ''));
+    const b = root.querySelector('#q-body');
+    b.innerHTML = d.questions.length ? d.questions.map(rowFn).join('') : '<tr><td colspan="7" class="muted" style="padding:20px">該当する質問はありません。</td></tr>';
+    bindGo(b);
+  }
+  const html = `${card('絞り込み', filters)}
+    ${cardTight('質問管理', '<div class="table-wrap"><table class="tbl"><thead><tr><th>番号</th><th>教科</th><th>タイトル</th><th>投稿者</th><th>担当</th><th>状態</th><th>最終更新</th></tr></thead><tbody id="q-body"></tbody></table></div>')}`;
+  return { html, mount: (root) => { load(root, {}); const f = root.querySelector('#qfilter'); f.addEventListener('submit', (e) => { e.preventDefault(); load(root, formValues(f)); }); } };
+}
+
+export async function questionNew(ctx) {
+  const data = await api.get('/api/questions');
+  const subjects = data.subjects || [];
+  const teachers = data.teachers || [];
+  const html = `
+    <a class="back-link" href="#/questions">← 質問一覧へ戻る</a>
+    ${qGuide}
+    ${card('質問する', `
+      <div id="err" class="form-error" hidden></div>
+      <form id="q-form" class="form-grid">
+        <div class="field"><label>教科 <span class="req">*</span></label><select name="subject" required><option value="">選択してください</option>${options(subjects, '')}</select></div>
+        <div class="field"><label>単元</label><input name="unit" placeholder="例：一次関数"></div>
+        <div class="field full"><label>タイトル</label><input name="title" placeholder="例：グラフの傾きが分かりません"></div>
+        <div class="field full"><label>質問内容 <span class="req">*</span>（文章または画像）</label><textarea name="body" placeholder="分からないところを書いてください"></textarea></div>
+        <div class="field full"><label>問題の画像・PDF</label><input type="file" id="q-file" accept="image/*,application/pdf"></div>
+        <div class="field"><label>教材名</label><input name="material"></div>
+        <div class="field"><label>ページ / 問題番号</label><div class="row" style="gap:8px"><input name="page" placeholder="ページ" style="max-width:110px"><input name="problemNo" placeholder="問題番号"></div></div>
+        <div class="field full"><label>自分がどこまで考えたか</label><textarea name="attempted"></textarea></div>
+        <div class="field full"><label>どこから分からなくなったか</label><textarea name="stuckPoint"></textarea></div>
+        <div class="field"><label>回答希望期限</label><input type="date" name="dueAt"></div>
+        <div class="field"><label>送り先</label>
+          <label style="font-weight:400;display:block;margin-top:6px"><input type="radio" name="routing" value="open" checked style="width:auto;margin-right:6px">対応可能な講師に質問する</label>
+          <label style="font-weight:400;display:block"><input type="radio" name="routing" value="assigned" style="width:auto;margin-right:6px">担当講師に質問する</label>
+          <select name="assignedTeacherId" id="q-teacher" style="margin-top:6px;display:none"><option value="">講師を選択</option>${options(teachers, '', 'id', (t) => `${t.name}（${(t.subjects || []).join('・')}）`)}</select>
+        </div>
+        <div class="field full"><button class="btn primary" type="submit">質問を送信</button></div>
+      </form>`)}`;
+  return {
+    html,
+    mount: (root) => {
+      const form = root.querySelector('#q-form');
+      const err = root.querySelector('#err');
+      const tsel = root.querySelector('#q-teacher');
+      form.querySelectorAll('input[name=routing]').forEach((r) => r.addEventListener('change', () => { tsel.style.display = form.routing.value === 'assigned' ? 'block' : 'none'; }));
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault(); err.hidden = true;
+        const v = formValues(form);
+        let attachments = [];
+        try { const a = await fileToAttachment(root.querySelector('#q-file').files[0]); if (a) attachments = [a]; }
+        catch (ex) { err.textContent = ex.message; err.hidden = false; return; }
+        if (!v.subject) { err.textContent = '教科を選択してください。'; err.hidden = false; return; }
+        if (!v.body && !attachments.length) { err.textContent = '質問内容（文章）または画像を入力してください。'; err.hidden = false; return; }
+        const payload = { subject: v.subject, unit: v.unit, title: v.title, body: v.body, material: v.material, page: v.page, problemNo: v.problemNo, attempted: v.attempted, stuckPoint: v.stuckPoint, dueAt: v.dueAt, routing: form.routing.value, assignedTeacherId: v.assignedTeacherId, attachments };
+        try { const r = await api.post('/api/questions', payload); toast('質問を送信しました。'); location.hash = '#/questions/' + r.id; }
+        catch (ex) { err.textContent = ex.message; err.hidden = false; }
+      });
+    },
+  };
+}
+
+function renderQMsg(m) {
+  const label = m.kind === 'answer' ? '回答' : (m.kind === 'followup' ? '追加の質問' : '');
+  const inner = m.deleted ? '<span class="muted">削除されました</span>' : (h(m.body).replace(/\n/g, '<br>') + attHtml(m.attachments));
+  return `<div class="msg${m.mine ? ' mine' : ''}"><div class="msg-meta">${h(m.senderName)}${label ? ' ・ ' + label : ''} <span class="muted small">${fmtDateTime(m.createdAt)}</span></div><div class="msg-bubble">${inner}</div></div>`;
+}
+
+export async function questionDetail(ctx) {
+  const q = (await api.get('/api/questions/' + encodeURIComponent(ctx.params.id))).question;
+  const info = `<dl class="kv">
+      <dt>番号</dt><dd>${h(q.number)}</dd>
+      <dt>教科</dt><dd>${h(q.subject)}${q.unit ? ' ／ ' + h(q.unit) : ''}</dd>
+      <dt>いまの状況</dt><dd>${qStatusBadge(q.status)}</dd>
+      <dt>担当講師</dt><dd>${q.assignedTeacherName ? h(q.assignedTeacherName) : '<span class="muted">未定（対応可能な講師へ）</span>'}</dd>
+      ${q.isAdminView ? `<dt>質問した生徒</dt><dd>${h(q.studentName)} <span class="muted small">${h(q.studentGrade || '')}</span></dd>` : ''}
+      ${q.material ? `<dt>教材</dt><dd>${h(q.material)} ${q.page ? 'p.' + h(q.page) : ''} ${h(q.problemNo || '')}</dd>` : ''}
+      ${q.dueAt ? `<dt>回答希望</dt><dd>${fmtDate(q.dueAt)}</dd>` : ''}
+      <dt>投稿日時</dt><dd>${fmtDateTime(q.createdAt)}</dd>
+    </dl>
+    <div class="section-label" style="margin-top:12px">質問内容</div>
+    <div style="white-space:pre-wrap">${q.body ? h(q.body) : '<span class="muted">（本文なし）</span>'}</div>
+    ${q.attempted ? `<div class="section-label" style="margin-top:10px">考えたこと</div><div style="white-space:pre-wrap">${h(q.attempted)}</div>` : ''}
+    ${q.stuckPoint ? `<div class="section-label" style="margin-top:10px">分からなくなったところ</div><div style="white-space:pre-wrap">${h(q.stuckPoint)}</div>` : ''}
+    ${q.attachments && q.attachments.length ? `<div class="section-label" style="margin-top:10px">添付</div>${attHtml(q.attachments)}` : ''}`;
+  const thread = q.messages.length ? `<div class="msg-list">${q.messages.map(renderQMsg).join('')}</div>` : '<div class="muted small">まだ回答はありません。</div>';
+
+  let composer = '';
+  if (q.canClaim) composer = '<button class="btn primary" id="claim-btn">この質問に対応する</button><p class="muted small" style="margin-top:8px">対応可能な講師に表示されています。担当すると、あなたが回答者になります。</p>';
+  else if (q.canAnswer || q.canFollowup) composer = `<div class="callout" style="margin-bottom:10px">この画面は勉強に関する質問のためのものです。生活上の悩みや教室への相談は「困りごとの相談」から送信してください。</div>
+      <form id="q-send"><textarea name="body" rows="2" placeholder="${q.canAnswer ? '回答を入力' : '追加の質問を入力'}"></textarea>
+        <div class="row" style="margin-top:8px;align-items:center"><input type="file" id="q-file" accept="image/*,application/pdf" style="max-width:220px"><button class="btn primary" type="submit" style="margin-left:auto">${q.canAnswer ? '回答する' : '追加で質問する'}</button></div></form>`;
+  else if (q.isAdminView) composer = '<div class="muted small">管理者として閲覧しています。</div>';
+
+  const resolveBtn = q.canResolve ? '<button class="btn" id="resolve-btn">解決済みにする</button>' : '';
+  const html = `
+    <a class="back-link" href="#/questions">← 質問一覧へ戻る</a>
+    ${card(q.title || '質問', info, resolveBtn)}
+    ${card('やり取り', thread)}
+    ${composer ? `<section class="card"><div class="card-body">${composer}</div></section>` : ''}`;
+
+  return {
+    html,
+    mount: (root) => {
+      const claim = root.querySelector('#claim-btn');
+      if (claim) claim.addEventListener('click', async () => { try { await api.post('/api/questions/' + q.id + '/claim', {}); toast('この質問を担当します。'); ctx.reload(); } catch (ex) { toast(ex.message, true); } });
+      const resolve = root.querySelector('#resolve-btn');
+      if (resolve) resolve.addEventListener('click', async () => { if (!confirm('この質問を解決済みにしますか？')) return; try { await api.post('/api/questions/' + q.id + '/resolve', {}); toast('解決済みにしました。'); ctx.reload(); } catch (ex) { toast(ex.message, true); } });
+      const send = root.querySelector('#q-send');
+      if (send) send.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const body = send.body.value.trim();
+        let attachments = [];
+        try { const a = await fileToAttachment(root.querySelector('#q-file').files[0]); if (a) attachments = [a]; }
+        catch (ex) { toast(ex.message, true); return; }
+        if (!body && !attachments.length) return;
+        try { await api.post('/api/questions/' + q.id + '/messages', { body, attachments }); ctx.reload(); }
+        catch (ex) { toast(ex.message, true); }
+      });
+    },
+  };
+}
+
+// ==================================================================
 // 通知の受信箱
 // ==================================================================
 export async function notifications(ctx) {
@@ -1070,6 +1291,279 @@ export async function timetable(ctx) {
       root.querySelector('#tt-next').addEventListener('click', () => { offset += 1; rerender(); });
       btnToday.addEventListener('click', () => { offset = 0; rerender(); });
       rerender();
+    },
+  };
+}
+
+// ==================================================================
+// 補習予約（振替）: フェーズ3
+// 先生・教室が「補習可能枠」を登録し、生徒・保護者が空き枠から即時予約する。
+// ==================================================================
+export async function supplementary(ctx) {
+  const staff = ctx.user.role === 'teacher' || ctx.user.role === 'classroom_admin' || ctx.user.role === 'system_admin';
+  return staff ? supplementaryStaff(ctx) : supplementaryFamily(ctx);
+}
+
+// --- 生徒・保護者：空き枠を探して予約する（ホットペッパー式） ---
+async function supplementaryFamily(ctx) {
+  const html = `
+    <p class="muted small" style="margin:0 0 12px">補習（振替）の空き枠から、担当の先生と日時を選んで予約できます。予約はすぐに確定します。</p>
+    ${cardTight('現在の予約', '<div id="sup-bk"><div class="empty">読み込み中…</div></div>')}
+    <section class="card">
+      <div class="card-head"><h3>空き枠を探す</h3><span class="muted small" id="sup-count"></span></div>
+      <div class="card-body">
+        <form id="sup-filters" class="filters">
+          <div class="field" id="sup-childf" hidden><label>生徒</label><select name="studentId"></select></div>
+          <div class="field"><label>科目</label><select name="subject"><option value="">すべて</option></select></div>
+          <div class="field"><label>担当の先生</label><select name="teacher"><option value="">指定なし</option></select></div>
+        </form>
+      </div>
+      <div class="card-body tight" id="sup-slots"><div class="empty">読み込み中…</div></div>
+    </section>
+    <div class="tt-modal" id="sup-modal" hidden>
+      <div class="tt-modal-backdrop" data-close></div>
+      <div class="tt-modal-panel" role="dialog" aria-modal="true" aria-label="補習の予約">
+        <button type="button" class="tt-modal-close" data-close aria-label="閉じる">×</button>
+        <div id="sup-modal-body"></div>
+      </div>
+    </div>`;
+
+  return {
+    html,
+    mount: (root) => {
+      const slotsEl = root.querySelector('#sup-slots');
+      const bkEl = root.querySelector('#sup-bk');
+      const countEl = root.querySelector('#sup-count');
+      const form = root.querySelector('#sup-filters');
+      const childF = root.querySelector('#sup-childf');
+      const modal = root.querySelector('#sup-modal');
+      const modalBody = root.querySelector('#sup-modal-body');
+      let slotMap = {};
+      let students = [];
+      let curStudentId = null;
+
+      const closeModal = () => { modal.hidden = true; document.removeEventListener('keydown', onKey); };
+      function onKey(e) { if (e.key === 'Escape') closeModal(); }
+
+      function renderSlots(list) {
+        countEl.textContent = list.length ? `${list.length} 件の空き枠` : '';
+        if (!list.length) { slotsEl.innerHTML = empty('条件に合う空き枠はありません。先生が枠を追加すると表示されます。'); return; }
+        const byDate = {};
+        list.forEach((s) => { (byDate[s.date] || (byDate[s.date] = [])).push(s); });
+        slotsEl.innerHTML = Object.keys(byDate).sort().map((date) => `
+          <div class="sup-day">
+            <div class="sup-day-hd">${fmtDate(date)}</div>
+            ${byDate[date].map((s) => `
+              <div class="sup-slot">
+                <div class="sup-slot-info">
+                  <span class="sup-slot-time">${periodLabel(s.period)} <span class="muted">${h(s.start)}–${h(s.end)}</span></span>
+                  <span class="sup-slot-teacher">${h(s.teacherName)} 先生</span>
+                  <span class="sup-slot-subs">${s.subjects.map((x) => `<span class="chip">${h(x)}</span>`).join('')}</span>
+                  ${s.note ? `<span class="muted small">${h(s.note)}</span>` : ''}
+                </div>
+                <button class="btn sm primary" data-book="${h(s.id)}">予約する</button>
+              </div>`).join('')}
+          </div>`).join('');
+      }
+
+      function renderBookings(list) {
+        const guardian = ctx.user.role === 'guardian';
+        const upcoming = list.filter((b) => b.status === 'confirmed');
+        const done = list.filter((b) => b.status !== 'confirmed');
+        const item = (b) => `
+          <div class="sup-bk-item">
+            <div>
+              <div class="sup-bk-when"><b>${fmtDate(b.date)} ${periodLabel(b.period)}</b> <span class="muted">${h(b.start)}–${h(b.end)}</span></div>
+              <div class="small">${h(b.subject)}・${h(b.teacherName)} 先生${guardian ? `・${h(b.studentName)}` : ''}</div>
+              ${b.note ? `<div class="muted small">メモ：${h(b.note)}</div>` : ''}
+            </div>
+            <button class="btn sm" data-cancel="${h(b.id)}">キャンセル</button>
+          </div>`;
+        let out = upcoming.length ? upcoming.map(item).join('') : empty('予約はありません。下の空き枠から予約できます。');
+        if (done.length) out += `<div class="section-label" style="padding:12px 16px 4px">過去・キャンセル</div>${done.map((b) => `<div class="sup-bk-item"><div class="small muted">${fmtDate(b.date)} ${periodLabel(b.period)}・${h(b.subject)}・${h(b.teacherName)} 先生</div><span class="badge neutral">${b.status === 'cancelled' ? 'キャンセル済' : '終了'}</span></div>`).join('')}`;
+        bkEl.innerHTML = out;
+        bkEl.querySelectorAll('[data-cancel]').forEach((btn) => btn.addEventListener('click', async () => {
+          if (!window.confirm('この補習予約をキャンセルしますか？')) return;
+          try { await api.post('/api/supplementary/bookings/' + btn.getAttribute('data-cancel') + '/cancel', {}); toast('予約をキャンセルしました。'); await reloadAll(); }
+          catch (e) { toast(e.message, true); }
+        }));
+      }
+
+      async function loadSlots() {
+        const v = formValues(form);
+        curStudentId = v.studentId || curStudentId || (students[0] && students[0].id);
+        const qs = new URLSearchParams();
+        if (curStudentId) qs.set('studentId', curStudentId);
+        if (v.subject) qs.set('subject', v.subject);
+        if (v.teacher) qs.set('teacher', v.teacher);
+        const data = await api.get('/api/supplementary/slots?' + qs.toString());
+        slotMap = {}; (data.slots || []).forEach((s) => { slotMap[s.id] = s; });
+        renderSlots(data.slots || []);
+      }
+
+      async function initFilters() {
+        const data = await api.get('/api/supplementary/slots');
+        students = data.students || [];
+        curStudentId = data.targetStudentId || (students[0] && students[0].id);
+        if (students.length > 1) {
+          childF.hidden = false;
+          form.studentId.innerHTML = students.map((s) => `<option value="${h(s.id)}"${s.id === curStudentId ? ' selected' : ''}>${h(s.name)}（${h(s.grade)}）</option>`).join('');
+        }
+        form.subject.innerHTML = '<option value="">すべて</option>' + (data.subjects || []).map((x) => `<option value="${h(x)}">${h(x)}</option>`).join('');
+        form.teacher.innerHTML = '<option value="">指定なし</option>' + (data.teachers || []).map((t) => `<option value="${h(t.id)}">${h(t.name)}</option>`).join('');
+      }
+
+      async function reloadAll() {
+        const [, bk] = await Promise.all([loadSlots(), api.get('/api/supplementary/bookings')]);
+        renderBookings(bk.bookings || []);
+      }
+
+      function openBook(slotId) {
+        const s = slotMap[slotId];
+        if (!s) return;
+        const v = formValues(form);
+        const subs = s.subjects;
+        const preferred = (v.subject && subs.includes(v.subject)) ? v.subject : subs[0];
+        const child = students.find((x) => x.id === curStudentId);
+        modalBody.innerHTML = `
+          <div class="tt-modal-title">補習の予約</div>
+          <dl class="kv" style="margin-top:12px">
+            <dt>日時</dt><dd>${fmtDate(s.date)} ${periodLabel(s.period)}（${h(s.start)}–${h(s.end)}）</dd>
+            <dt>担当</dt><dd>${h(s.teacherName)} 先生</dd>
+            ${child ? `<dt>生徒</dt><dd>${h(child.name)}（${h(child.grade)}）</dd>` : ''}
+          </dl>
+          <div id="sup-book-err" class="form-error" hidden style="margin-top:12px"></div>
+          <div class="field" style="margin-top:12px"><label>科目 <span class="req">*</span></label>
+            <select id="sup-book-subject">${subs.map((x) => `<option value="${h(x)}"${x === preferred ? ' selected' : ''}>${h(x)}</option>`).join('')}</select></div>
+          <div class="field" style="margin-top:12px"><label>先生への連絡（任意）</label>
+            <textarea id="sup-book-note" placeholder="お願いしたい内容など（欠席分の振替、質問したい単元 など）"></textarea></div>
+          <button class="btn primary" id="sup-book-do" style="margin-top:14px;width:100%">この内容で予約する</button>`;
+        modal.hidden = false;
+        document.addEventListener('keydown', onKey);
+        modalBody.querySelector('#sup-book-do').addEventListener('click', async () => {
+          const errBox = modalBody.querySelector('#sup-book-err');
+          const payload = { slotId: s.id, studentId: curStudentId, subject: modalBody.querySelector('#sup-book-subject').value, note: modalBody.querySelector('#sup-book-note').value.trim() };
+          try { await api.post('/api/supplementary/bookings', payload); closeModal(); toast('補習を予約しました。'); await reloadAll(); }
+          catch (e) { errBox.textContent = e.message; errBox.hidden = false; }
+        });
+      }
+
+      slotsEl.addEventListener('click', (e) => { const b = e.target.closest('[data-book]'); if (b) openBook(b.getAttribute('data-book')); });
+      modal.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeModal(); });
+      form.addEventListener('change', () => { loadSlots().catch((e) => toast(e.message, true)); });
+
+      (async () => {
+        try { await initFilters(); await reloadAll(); }
+        catch (e) { slotsEl.innerHTML = `<div class="form-error" style="margin:12px">${h(e.message || '読み込みに失敗しました。')}</div>`; }
+      })();
+    },
+  };
+}
+
+// --- 先生・教室：補習可能枠の登録・管理 ---
+async function supplementaryStaff(ctx) {
+  const html = `
+    <p class="muted small" style="margin:0 0 12px">生徒・保護者が予約できる「補習可能枠」を登録します。登録した枠は生徒側の予約画面にすぐ表示され、予約が入ると通知されます。</p>
+    <section class="card">
+      <div class="card-head"><h3>補習可能枠を登録</h3></div>
+      <div class="card-body">
+        <div id="sup-err" class="form-error" hidden></div>
+        <form id="sup-form" class="form-grid">
+          <div class="field" id="sup-teacherf"><label>担当講師 <span class="req">*</span></label><select name="teacherId"></select></div>
+          <div class="field"><label>日付 <span class="req">*</span></label><input type="date" name="date"></div>
+          <div class="field"><label>時限 <span class="req">*</span></label><select name="period"></select></div>
+          <div class="field"><label>定員</label><input type="number" name="capacity" value="1" min="1" max="6"></div>
+          <div class="field full"><label>対応科目（未選択なら担当科目すべて）</label><div class="sup-chks" id="sup-subs"></div></div>
+          <div class="field full"><label>メモ（任意）</label><input name="note" placeholder="持ち物・内容など（例：欠席分の振替に対応します）"></div>
+          <div class="field full"><button class="btn primary" type="submit">枠を登録</button></div>
+        </form>
+      </div>
+    </section>
+    ${cardTight('登録済みの枠（今後）', '<div id="sup-manage"><div class="empty">読み込み中…</div></div>')}`;
+
+  return {
+    html,
+    mount: (root) => {
+      const form = root.querySelector('#sup-form');
+      const errBox = root.querySelector('#sup-err');
+      const teacherF = root.querySelector('#sup-teacherf');
+      const subsEl = root.querySelector('#sup-subs');
+      const manageEl = root.querySelector('#sup-manage');
+      let teacherOptions = [];
+      const todayS = new Date().toISOString().slice(0, 10);
+
+      function selectedTeacher() {
+        const tid = form.teacherId ? form.teacherId.value : (teacherOptions[0] && teacherOptions[0].id);
+        return teacherOptions.find((x) => x.id === tid) || teacherOptions[0];
+      }
+      function renderSubjects() {
+        const t = selectedTeacher();
+        const subs = (t && t.subjects) || [];
+        subsEl.innerHTML = subs.length ? subs.map((s) => `<label class="sup-chk"><input type="checkbox" value="${h(s)}"> ${h(s)}</label>`).join('') : '<span class="muted small">担当科目が設定されていません。</span>';
+      }
+
+      function renderManage(slots) {
+        if (!slots.length) { manageEl.innerHTML = empty('登録済みの枠はありません。上のフォームから登録できます。'); return; }
+        const byDate = {};
+        slots.forEach((s) => { (byDate[s.date] || (byDate[s.date] = [])).push(s); });
+        manageEl.innerHTML = Object.keys(byDate).sort().map((date) => `
+          <div class="sup-day">
+            <div class="sup-day-hd">${fmtDate(date)}</div>
+            ${byDate[date].map((s) => `
+              <div class="sup-mslot">
+                <div class="sup-mslot-info">
+                  <div><b>${periodLabel(s.period)}</b> <span class="muted">${h(s.start)}–${h(s.end)}</span> ・ ${h(s.teacherName)} 先生</div>
+                  <div class="sup-slot-subs">${s.subjects.map((x) => `<span class="chip">${h(x)}</span>`).join('')} <span class="muted small">定員 ${s.capacity}・予約 ${s.booked}</span></div>
+                  ${s.bookings.length ? `<div class="sup-mbk">${s.bookings.map((b) => `<div class="small">予約：<b>${h(b.studentName)}</b>（${h(b.subject)}）${b.note ? `<span class="muted">／${h(b.note)}</span>` : ''}</div>`).join('')}</div>` : '<div class="muted small">まだ予約はありません</div>'}
+                </div>
+                ${s.bookings.length ? '<span class="badge info">予約あり</span>' : `<button class="btn sm" data-del="${h(s.id)}">削除</button>`}
+              </div>`).join('')}
+          </div>`).join('');
+        manageEl.querySelectorAll('[data-del]').forEach((btn) => btn.addEventListener('click', async () => {
+          if (!window.confirm('この枠を削除しますか？')) return;
+          try { await api.post('/api/supplementary/slots/' + btn.getAttribute('data-del') + '/close', {}); toast('枠を削除しました。'); await loadManage(); }
+          catch (e) { toast(e.message, true); }
+        }));
+      }
+
+      async function loadManage() {
+        const data = await api.get('/api/supplementary/slots/manage');
+        renderManage(data.slots || []);
+      }
+
+      async function init() {
+        const data = await api.get('/api/supplementary/slots/manage');
+        teacherOptions = data.teacherOptions || [];
+        const periods = data.periods || {};
+        if (data.canPickTeacher) {
+          form.teacherId.innerHTML = teacherOptions.map((t) => `<option value="${h(t.id)}">${h(t.name)}</option>`).join('');
+          form.teacherId.addEventListener('change', renderSubjects);
+        } else {
+          teacherF.innerHTML = `<label>担当講師</label><input value="${teacherOptions[0] ? h(teacherOptions[0].name) : ''}" disabled>`;
+        }
+        form.period.innerHTML = Object.keys(periods).map((p) => `<option value="${p}">${p}限（${periods[p][0]}–${periods[p][1]}）</option>`).join('');
+        const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+        form.date.min = todayS;
+        form.date.value = tomorrow.toISOString().slice(0, 10);
+        renderSubjects();
+        renderManage(data.slots || []);
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const v = formValues(form);
+        const subjects = [...subsEl.querySelectorAll('input:checked')].map((c) => c.value);
+        const payload = { date: v.date, period: Number(v.period), capacity: Number(v.capacity) || 1, note: v.note, subjects };
+        if (form.teacherId && !form.teacherId.disabled) payload.teacherId = form.teacherId.value;
+        try {
+          await api.post('/api/supplementary/slots', payload);
+          toast('補習枠を登録しました。');
+          errBox.hidden = true;
+          await loadManage();
+        } catch (err) { errBox.textContent = err.message; errBox.hidden = false; errBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      });
+
+      init().catch((e) => { manageEl.innerHTML = `<div class="form-error" style="margin:12px">${h(e.message || '読み込みに失敗しました。')}</div>`; });
     },
   };
 }

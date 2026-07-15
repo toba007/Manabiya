@@ -24,7 +24,10 @@ const ICONS = {
   teachers: SVG('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>'),
   notices: SVG('<path d="M6 9a6 6 0 0 1 12 0c0 4.5 1.5 5.5 2 6H4c.5-.5 2-1.5 2-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/>'),
   messages: SVG('<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M8 10h8M8 13h5"/>'),
+  hub: SVG('<path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M9.3 9.2a2.5 2.5 0 0 1 4 2c0 1-1 1.4-1.3 1.8"/><path d="M12 14.5h.01"/>'),
+  questions: SVG('<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.6 2.6 0 0 1 4.2 2c0 1.2-1.2 1.6-1.5 2.1"/><path d="M12 16.5h.01"/>'),
   consultations: SVG('<path d="M12 3a9 9 0 0 1 0 18 9 9 0 0 1-8-4.9L3 21l1.9-5.1"/><path d="M12 8v4M12 16h.01"/>'),
+  supplementary: SVG('<rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M8 2.5v4M16 2.5v4"/><path d="M12 12.5v5M9.5 15h5"/>'),
   account: SVG('<circle cx="12" cy="12" r="3.2"/><path d="M19.4 13a7.7 7.7 0 0 0 0-2l1.7-1.3-1.8-3.1-2 .8a7.6 7.6 0 0 0-1.7-1l-.3-2.1H9.7l-.3 2.1a7.6 7.6 0 0 0-1.7 1l-2-.8L3.9 9.7 5.6 11a7.7 7.7 0 0 0 0 2l-1.7 1.3 1.8 3.1 2-.8a7.6 7.6 0 0 0 1.7 1l.3 2.1h4.6l.3-2.1a7.6 7.6 0 0 0 1.7-1l2 .8 1.8-3.1Z"/>'),
 };
 
@@ -43,9 +46,14 @@ const routes = [
   { re: /^\/messages\/new$/, view: views.messageNew, title: '新規メッセージ' },
   { re: /^\/messages\/([^/]+)$/, view: views.messageThread, title: 'メッセージ', keys: ['id'] },
   { re: /^\/messages$/, view: views.messages, title: 'メッセージ' },
+  { re: /^\/hub$/, view: views.hub, title: '質問・相談' },
+  { re: /^\/questions\/new$/, view: views.questionNew, title: '質問する' },
+  { re: /^\/questions\/([^/]+)$/, view: views.questionDetail, title: '質問', keys: ['id'] },
+  { re: /^\/questions$/, view: views.questions, title: '勉強の質問' },
   { re: /^\/consultations\/new$/, view: views.consultationNew, title: '相談・通報の送信' },
   { re: /^\/consultations\/([^/]+)$/, view: views.consultationDetail, title: '相談', keys: ['id'] },
   { re: /^\/consultations$/, view: views.consultations, title: '相談' },
+  { re: /^\/supplementary$/, view: views.supplementary, title: '補習予約' },
   { re: /^\/students\/([^/]+)$/, view: views.studentDetail, title: '生徒詳細', keys: ['id'] },
   { re: /^\/students$/, view: views.students, title: '生徒一覧' },
   { re: /^\/teachers\/([^/]+)$/, view: views.teacherDetail, title: '講師詳細', keys: ['id'] },
@@ -57,13 +65,18 @@ const routes = [
 const MENU = [
   { label: 'ダッシュボード', hash: '#/', key: 'dashboard' },
   { label: '時間割', hash: '#/timetable', key: 'timetable', roles: ['student', 'guardian'] },
+  { label: '補習予約', hash: '#/supplementary', key: 'supplementary', roles: ['student', 'guardian'] },
+  { label: '補習枠', hash: '#/supplementary', key: 'supplementary', roles: ['teacher', 'classroom_admin', 'system_admin'] },
   { label: '入退室', hash: '#/checkins', key: 'checkins', roles: ['teacher', 'classroom_admin', 'system_admin'] },
+  { label: '質問・相談', hash: '#/hub', key: 'hub', roles: ['student'] },
+  { label: '質問対応', hash: '#/questions', key: 'questions', roles: ['teacher'] },
+  { label: '質問管理', hash: '#/questions', key: 'questions', roles: ['classroom_admin', 'system_admin'] },
   { label: 'メッセージ', hash: '#/messages', key: 'messages' },
   { label: '授業記録', hash: '#/records', key: 'records' },
   { label: '生徒', hash: '#/students', key: 'students', roles: ['teacher', 'classroom_admin', 'system_admin'] },
   { label: '講師', hash: '#/teachers', key: 'teachers', roles: ['classroom_admin', 'system_admin'] },
   { label: 'お知らせ', hash: '#/notices', key: 'notices' },
-  { label: '相談・通報', hash: '#/consultations', key: 'consultations', roles: ['student', 'guardian', 'teacher'] },
+  { label: '相談・通報', hash: '#/consultations', key: 'consultations', roles: ['guardian', 'teacher'] },
   { label: '相談管理', hash: '#/consultations', key: 'consultations', roles: ['classroom_admin', 'system_admin'] },
   { label: '設定', hash: '#/account', key: 'account' },
 ];
@@ -181,8 +194,11 @@ async function renderRoute() {
 
   // ナビの選択状態
   const key = activeKey(path);
+  // 質問・相談の配下は、生徒のハブ入口メニューをハイライトする
+  const keys = [key];
+  if (key === 'questions' || key === 'consultations') keys.push('hub');
   document.querySelectorAll('#side-nav a, #bottom-nav a').forEach((a) => {
-    a.classList.toggle('active', a.getAttribute('data-key') === key);
+    a.classList.toggle('active', keys.includes(a.getAttribute('data-key')));
   });
 
   const match = routes.find((r) => r.re.test(path));

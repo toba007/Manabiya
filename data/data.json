@@ -1,9 +1,10 @@
 {
   "meta": {
-    "anchor": "2026-07-13",
-    "seededAt": "2026-07-13T09:21:10.778Z",
+    "anchor": "2026-07-14",
+    "seededAt": "2026-07-13T23:29:35.920Z",
     "userModified": true,
-    "schema": 1
+    "schema": 1,
+    "supplementaryTouched": true
   },
   "classrooms": [
     {
@@ -785,8 +786,8 @@
       "name": "松本 誠",
       "linkedId": "adm-1",
       "classroomId": "cls-hanno",
-      "salt": "eca698b8c938e2622cdfeadfc99a6a99",
-      "hash": "22fa0c018d88fee4ccd1962c9ba56ade5850bf38ecb0230a44ac95ec58e56c19e1edc83800fb45d9f0883187921b6d7480c0428b5233e0deeeb8d2f55b8d0e28"
+      "salt": "a4e6316a0ff6fbce75d7909a9054eb37",
+      "hash": "26ef5f97886aead513fc3070b35608e4642b3b71872674cc6fcf39c802ff4eac7329ac41a7d1a9f7f55382045a861da4830cdeca1a84609efdfd535505c7c1c1"
     },
     {
       "id": "u-adm-2",
@@ -795,8 +796,8 @@
       "name": "運営 管理者",
       "linkedId": "adm-2",
       "classroomId": null,
-      "salt": "603e8a3272e3ad7c083e11a995db45d5",
-      "hash": "e3b56ab78622824297a52e466d9bcd7d6e8a7ecd3aedc114d420b69e95f5d027d9780b6e54f22ba3aa25e00087ac8e44ddbf80f41b04e058963d924c8485f009"
+      "salt": "fc9ad2b49c0aa85b68d3ebe043963310",
+      "hash": "d7d399a2b19839fa5c7da0feb80d331c939b92151abf8949c622635c778679457fd94e2f0f03948b6726cbf88617157a1a84eac15dbcc71ae11753a8fd37690e"
     },
     {
       "id": "u-tea-01",
@@ -805,8 +806,8 @@
       "name": "松田 拓也",
       "linkedId": "tea-01",
       "classroomId": "cls-hanno",
-      "salt": "511022924dc594a8fae40377e8cf51f6",
-      "hash": "6839465330478c28f3b741fbc00786fa01987908e8da270a2c6de60a136b349d79becf4b3b9c4d1311624973f9737918a54136fcd4322366d6851dea5ca07d9c"
+      "salt": "eb606d66a781f5ee6a8c11e3cc45397f",
+      "hash": "2d008d2609412b1184884fd779444d1732ec6dcdaf0350109f66e58f24de19d2daf54a114315ae3f2da77ed53fb35cd52cf86cd6689fd4b24639e768c87de80e"
     },
     {
       "id": "u-tea-02",
@@ -815,8 +816,8 @@
       "name": "中村 直樹",
       "linkedId": "tea-02",
       "classroomId": "cls-hanno",
-      "salt": "444be1339c0bdf4e369f91539a02d1ab",
-      "hash": "c2b2bf2e635e3e27799f173c497d60ecaa2818ca275486abdfd45c6ffa45b7aacefd8077052a433a16b08ac21eead5dac10c63574afcd84fa9cfb969064b8368"
+      "salt": "1900984ef5cd22a5a304c1e52ef8d8be",
+      "hash": "4838792574a805dd42d552c5df657ef071f57fd7d92453b8184687730338dae27c84f9c137b2e6c462c2611d7105bb283f03046b0a9abfa10251298ce6de48f2"
     },
     {
       "id": "u-tea-03",
@@ -825,8 +826,8 @@
       "name": "小林 美咲",
       "linkedId": "tea-03",
       "classroomId": "cls-hanno",
-      "salt": "d85cf23c257e229fd489d32e86410847",
-      "hash": "c19a851c0eea826af32e6046ff997a9ee03d8196d2d618e8c34f0da359a456eaa7b42dcb016b73877be2151ee8a925cee7e28990fe68c4658ae723b863d811e4"
+      "salt": "5292ac6d9198cbe0241d0f45195bd6ac",
+      "hash": "270f59623a3c20e88c6ee66a5ff42eff48c476638271ba969b6a200a53691710714d8ee420410ad8c58821bb80ce0822666b9ba8a676a0ba4916a07ccc0761f9"
     },
     {
       "id": "u-tea-04",
@@ -835,8 +836,8 @@
       "name": "加藤 健一",
       "linkedId": "tea-04",
       "classroomId": "cls-hanno",
-      "salt": "8805fa28fde9817ef2ccb7514c3a15f8",
-      "hash": "8c298897e2f6990da552b3408af8016d347756c7c317bad4007a531ac49205a045271e1240e11057fd174a5d3f4819a726ce87b8f79b63796891fcd308658b24"
+      "salt": "0917e3333608cb3c5dc757bbffc4ebf9",
+      "hash": "9075ceb7d2a7bf847d4b137f082554f112b6736c0a4cec223236749f9e7f044a9f8d87f12dc6ce5b62a39c6a5f30ac25c7fcbf6bbdfb95b09b0b7c4920fa6e47"
     },
     {
       "id": "u-tea-05",
@@ -845,8 +846,8 @@
       "name": "吉田 彩香",
       "linkedId": "tea-05",
       "classroomId": "cls-hanno",
-      "salt": "cb4b3f04f8b987287d8dcd4da6286478",
-      "hash": "a43a0cbe874cbe3d3938be6062866f5b4e9ee08b969b79ce32829ef8c0d1757dcf18d1507fde16b9a68f2949562917db64137e38b9a24f37ba30ccf4f4a4dfa7"
+      "salt": "3ca045769f87083a15278fc0291badba",
+      "hash": "db74daa2d46fe4a504646cfd56569f62ca2b93b9099c6fdd04a141789096aed64313aca3429c21ae2ed2145a1849302ef2b89cb05fb43634984d07c02463fb72"
     },
     {
       "id": "u-tea-06",
@@ -855,8 +856,8 @@
       "name": "山田 涼介",
       "linkedId": "tea-06",
       "classroomId": "cls-hanno",
-      "salt": "fc262790367b5af023e40817247d91e3",
-      "hash": "4f90cd36637f57f2b14bcd9664914cfac3ff32bebaf9454368ab0177b84f722f9083f3c5674ae273bbc27d26d4d20f31d6cf4b507e9cdfb0db00efc3e7f19e27"
+      "salt": "0409a4937ff0af96e0a70f53baf6ab99",
+      "hash": "1bb526aebedbb6929056c832d11bd73dfd08606cbed16225ff6b7030c12844c48bc42eb82f06f5547849d13ad610e5ecc825e5c074741f31fc6c746b08df6365"
     },
     {
       "id": "u-tea-07",
@@ -865,8 +866,8 @@
       "name": "佐藤 里奈",
       "linkedId": "tea-07",
       "classroomId": "cls-hanno",
-      "salt": "c09609d58b3b0f5e77adb7fb6904d566",
-      "hash": "3b586436191faf5a7a9bf08ad66198a7290e221a6d551c7b2cb4e7578a1527c5c924fd173533288e813bfdd487271c94a78e6ff1ca341c991ac5e78006294d55"
+      "salt": "1b86f5a417333a7ee4bec595245e8f32",
+      "hash": "d43edc028f98ef9422b1f63fb5bc9ef265223fc7419e5b259dba6096337caeb5c4cd878e011e05d86ad6a1e1b80fa1befd003f83cb931518c4881a62401b5f4d"
     },
     {
       "id": "u-tea-08",
@@ -875,8 +876,8 @@
       "name": "伊藤 翔太",
       "linkedId": "tea-08",
       "classroomId": "cls-hanno",
-      "salt": "fc128bfbe569eb352bf95b530ef3c277",
-      "hash": "96f6a8f55fbac783484123f58a5d128e6654fc52a900021c60f5fe6c25e799e7e700ba40f506f96a8760a3f37b434582a902de478f6b0750bafdf1f4d4653203"
+      "salt": "753eb8d7f6151f89b4379c84a6b72b56",
+      "hash": "e8d34fb3792af22348026d223c07dd3bd856a332eb4751d90d168b1e5bd73e2a27c8c22c4f1ae899be7d1b2306b1348710099384afe3251577ca7ec4d3655eb3"
     },
     {
       "id": "u-tea-09",
@@ -885,8 +886,8 @@
       "name": "渡辺 加奈",
       "linkedId": "tea-09",
       "classroomId": "cls-hanno",
-      "salt": "422f82469abf5092eeb2ae8b42258cd7",
-      "hash": "0dd9ba7ed45cd4db64953aef2af6728cc44296021236d516384d2ab86969d5a80628fee871715cc3beb0f966729f878ffdfd79b6087484c71d18107d9c867bfc"
+      "salt": "4a16679df1db2142de6643e4fadb2a5e",
+      "hash": "204ead12040b818ebb5304225ac80996fcd9889a3f158139adfd8640e600f627a7cf78ad0ecf023b0dff0c24102adc623cb0ce5c96e337e5bf7ab164f56534f0"
     },
     {
       "id": "u-tea-10",
@@ -895,8 +896,8 @@
       "name": "高橋 遼",
       "linkedId": "tea-10",
       "classroomId": "cls-hanno",
-      "salt": "75061f8d88666f42faf0d8d431e232c1",
-      "hash": "543506c251cd56a3936557ef6a69ea7b199efd07c3f2d0b508a477f538c5b5a7ecdea064467d5584648bf2725ad672776cc52ba87c5c22fe6d205ed6626fd224"
+      "salt": "a27d3672b9592ba777561788eea725c5",
+      "hash": "eb8d9f4e2636b4290b01f944f0491428aa7ff3525325b403f7f85d7b7fe5b0aff2a60ee7c318701231f833cc9be044fcd20857b2909d80c6bab467456b186dc4"
     },
     {
       "id": "u-stu-01",
@@ -905,8 +906,8 @@
       "name": "佐々木 陽翔",
       "linkedId": "stu-01",
       "classroomId": "cls-hanno",
-      "salt": "2d8a0d0d908e2ecbf84bbbea36e69d2a",
-      "hash": "645431fd300d9c83bb4668fe0e2544aa6f99329c617ef1cbcb528e1520f02196c3818795cc8838541f34834b48c869110decf01b86a594e237c97d57e7d6ea7b"
+      "salt": "aaeedd251e07773ee5fbbfa14e5a358d",
+      "hash": "af18b795bc58a64c67adbfd631c5840b85fbedaabe9dfec8ee3c10df640eafb5e404c2dc24c8cacf90445b10fca518f8dafb5090998976d078e0a78628cdf87d"
     },
     {
       "id": "u-gdn-01",
@@ -915,8 +916,8 @@
       "name": "佐々木 隆",
       "linkedId": "gdn-01",
       "classroomId": "cls-hanno",
-      "salt": "ed519fd7da525383ae88eab553e212f1",
-      "hash": "995b9cc89d8653f595dc59e777b0e9baa28ecb3ae72bcec7f765b9a277d98ca772c66e6e93f2bef172675ea0234e037c1ec868948767d62dbcee6d66bda445e1"
+      "salt": "883b20ef11341ee7f4bc3a058cb0d086",
+      "hash": "f980a9aaf88e3b4e784d39c962417ccb0923cf71f3e46a4afd391d3836330e674738b835a49538a0c753613fa8076f2cf556362758b1e399e67ab3d3bf318316"
     },
     {
       "id": "u-stu-02",
@@ -925,8 +926,8 @@
       "name": "井上 悠斗",
       "linkedId": "stu-02",
       "classroomId": "cls-hanno",
-      "salt": "5298109f828ea4471d0ff6dfe1604244",
-      "hash": "fe812f6700582e008719833bac7c19c1ee0373cc3be4cbd11c11ea507ea9db7817a7b3cb354a45a84ed02f3ada7be9f4b916b3e6df0882d2f3052439484031fa"
+      "salt": "c59c59397b288bde5361c1f82dcc22a1",
+      "hash": "4441eef38f34f3b71a82ce947af0b3276cab7050038b058320a93209028064dda8d69bf33a076589148ee6b44cffe286bc2611f5b611720622a18bbb83c8d7d4"
     },
     {
       "id": "u-gdn-02",
@@ -935,8 +936,8 @@
       "name": "井上 博之",
       "linkedId": "gdn-02",
       "classroomId": "cls-hanno",
-      "salt": "9516b38d3f697e5c5502386600e244a7",
-      "hash": "f899bf8b4795daed391085401feb71b9722fcff1795d60ef44ec986038d1f502758cb21eaf7da1d6285459952d6a92740c9d6dd0cd6fd05177d0298d382d7d51"
+      "salt": "9dde412e1f16972807a25f0031bd277a",
+      "hash": "ac786376f8a5706fbfe21ef8756c7ebc05c1da8a4de8415c97bca9ff583f091e78f794882bc4d96458da8853cd35079ab88589dbdb9171a897347bbaa8b62129"
     },
     {
       "id": "u-stu-03",
@@ -945,8 +946,8 @@
       "name": "木村 蓮",
       "linkedId": "stu-03",
       "classroomId": "cls-hanno",
-      "salt": "996bb2b7210161f3e938d76eed831d39",
-      "hash": "c0ade96b4a5b22732c3f92ff8835e8f97c4a4928280068553037e73b17073fc124297d704e677f252776b08fb8480e2666bcea1b8119551d88952d7050e4d068"
+      "salt": "cd02a61f847464715603d6f377c75a88",
+      "hash": "b973bbaf2d161ea7cc5e09d06f80a200d41721804a1ccfd868925144aaa3f0d3d30aa2cac49a438d25897ac0386be563c1a8539db614b8026588b6244c9dc077"
     },
     {
       "id": "u-gdn-03",
@@ -955,8 +956,8 @@
       "name": "木村 恵子",
       "linkedId": "gdn-03",
       "classroomId": "cls-hanno",
-      "salt": "ebe73bf9fd33f57a331557e4b03e6c44",
-      "hash": "db5e18d308d8131d523ccc758551f38a44ec7cf29f2e47320d43073c813dce68d07de19d06f12a3d2ec8363e8d1783b92a5dda02c1d3d87499944f2f20abcdac"
+      "salt": "9be229c1a7317732309960d7e2d8a34f",
+      "hash": "9f89abd4d605af2731a667243ae67649f3385a796c60f5646be9de2b46cc989921cd538f6d79f9b7d2cc10abc230fdce0b5cce8b04bbedf6721bca8696b2d2e2"
     },
     {
       "id": "u-stu-04",
@@ -965,8 +966,8 @@
       "name": "林 湊",
       "linkedId": "stu-04",
       "classroomId": "cls-hanno",
-      "salt": "04a5421df2a83d94deb9b7fba6994fc0",
-      "hash": "fc347d4fa02ebaf1866505453c30b0003aab7fbc9015eafef73664652d2ff9df8a2490e9b44095265df9b4250aaea5c5506d60d7006d5a9b117b58a3a1670a33"
+      "salt": "c7afce5f1e936d328e4f25aa2126fba5",
+      "hash": "e11bd5bc3710807d008090e619e3650e9b42891b761d29bd8ed2ec8c4864e0109611282e976319db011fb43bce6eca84ce533762e1193f287ef0338c54bcab5f"
     },
     {
       "id": "u-gdn-04",
@@ -975,8 +976,8 @@
       "name": "林 真理",
       "linkedId": "gdn-04",
       "classroomId": "cls-hanno",
-      "salt": "b0f9d28fbb12fd3bc5734a6c19eff4c8",
-      "hash": "769983cdd5174af7722818eb34d4713b14fa0b02005d8098870ee61ab9f567626f742477c3c88c4626d00da9cc0f7e48369d3e8b7b9cbfedb90ba8c185725430"
+      "salt": "bac30cef6794cf6e778bfcfe2f733e82",
+      "hash": "bd0523d6d1a19a7b70975fb165b0b38070c6bee7396dacbfac80f718be8b99634bce5060df975bb067600eb66bcc6910dbfb87f66a2c7a13af0c9854413cc7a7"
     },
     {
       "id": "u-stu-05",
@@ -985,8 +986,8 @@
       "name": "清水 大和",
       "linkedId": "stu-05",
       "classroomId": "cls-hanno",
-      "salt": "3d79b84b3ab36a481ead64f2b457e1a1",
-      "hash": "123eb7bea3dc20b7537f471f9b01afc72e904f0aaf9df00fb559e53c4410680c5018e3879276bedd92f46d7ee379cafb8df143d07c15918b7bc62d8cf194beed"
+      "salt": "f3a93ff99a33fdd39f8dbfb49d554bca",
+      "hash": "c5e4d90b4061d1f257c28c97d5310131ddf419225cfb18a849aa4acf2a4ea56a057b2829909277ac80e6b5888cfc058129b82018d947d9d78548680ca248eb26"
     },
     {
       "id": "u-gdn-05",
@@ -995,8 +996,8 @@
       "name": "清水 和彦",
       "linkedId": "gdn-05",
       "classroomId": "cls-hanno",
-      "salt": "3b6b3f4640256b8f5376c739b2aa74a8",
-      "hash": "aebc641c37f6d5bea30252c935d00692b3420ab7ae3699a3abf8f8a8e536628c09738fdaee68b2a62a25d4aade3a317984371b5cffb51c5c7b8f292e37844590"
+      "salt": "65dc783e66bf33b52901f8e4cf2c0df0",
+      "hash": "a85ff1efee62cfd12b40b3f158728312b7357eca3ec19483651c1bd4615a84cff306c13a9db956bff7e4fcef59e027a93000a9749df75ba964512f7446c463d0"
     },
     {
       "id": "u-stu-06",
@@ -1005,8 +1006,8 @@
       "name": "山口 樹",
       "linkedId": "stu-06",
       "classroomId": "cls-hanno",
-      "salt": "df927b92d8fe045fbdfc7ec40a45bf9c",
-      "hash": "5c432a418a87e01df1eb2646168ac3d2dc23047bc354720a829969b1980277de1c3bfbf068810fc343c99f27daf76253df5f975d81e8f8d4f00beaecdf35d18b"
+      "salt": "067a9e6ea0eb22ae7b99760a88154c6f",
+      "hash": "5d697be3cc77b98d5fd6b9cc0993d09592748aaeb7b84c86d10bfc59b382ab1798ed95e02748c92280ce95aa8881678558f602df5ede1bcfae54dc80e4b52fd7"
     },
     {
       "id": "u-gdn-06",
@@ -1015,8 +1016,8 @@
       "name": "山口 洋子",
       "linkedId": "gdn-06",
       "classroomId": "cls-hanno",
-      "salt": "1f39d826a71254aa9418837475637bb4",
-      "hash": "ab01a741a39b6554f41c40fbc623fcd4231838b0dbe9fbd3220545285eb95a5fd28b2e6b3ef865f444b5042d1503961e655d8fbeb014c8b538f2e6583445fce6"
+      "salt": "8d9b222e0b49d2a223472d749e37f7ad",
+      "hash": "47d298d6acfd7b49f9898fd18c6fa797a231c4b0e57afe53496565a377a0ab7307cf5a81dfaaf15a73015ad89295d7da0ff215893a1ca21c07b2880002bf716a"
     },
     {
       "id": "u-stu-07",
@@ -1025,8 +1026,8 @@
       "name": "森 結衣",
       "linkedId": "stu-07",
       "classroomId": "cls-hanno",
-      "salt": "b47e1e57f975cc3af2e2478fd39fa8d0",
-      "hash": "fdbac7698878e1ec44f4d482fe2386baabef30f0b10e4bfe4c4d35305c468d9f36e7ee94310adeb91004116390d84499e77fe3a1dffaa394841f85767042dc45"
+      "salt": "7bc60396daa7596f1cf246b7f123f417",
+      "hash": "3a013adfd0d7f86451f7aca2e72ae39daef053833b8fe30a46366d055525814ed25ada24499f4dd196a2bccde9766670f59bd92e6a2b4a1b9ba30bf9102831cd"
     },
     {
       "id": "u-gdn-07",
@@ -1035,8 +1036,8 @@
       "name": "森 直子",
       "linkedId": "gdn-07",
       "classroomId": "cls-hanno",
-      "salt": "9e219c0f941cdc63e79847db27ae169f",
-      "hash": "bd8c32d70d496feb124bd90960d79e7c3ae360e1904c0f523035ff2da8b2f12471c205ff46e9fd1df5758db8ee9f8f591686559a56c301d162c0f2b3a507775a"
+      "salt": "09ee670cfa63901ec0d44caef57ec6d1",
+      "hash": "3b10dffca7214b13d9ef127cc59c3e3ed65521d7ab7d22cda30072e4eb0d3d4997a2e96fdf3181c3517460764d6b81cd6f2a0676227b0c2cedbe6ca33e9f76e8"
     },
     {
       "id": "u-stu-08",
@@ -1045,8 +1046,8 @@
       "name": "池田 芽依",
       "linkedId": "stu-08",
       "classroomId": "cls-hanno",
-      "salt": "747949e96de0640493d1f95097267541",
-      "hash": "16ce001c2f9afd56f2a496a48302508a99d7c912f6849e2ae22199126f02007e038a805eedbc3d38c00503f0028d73ed4479932aba3ef7f4b528f5cb26c1f5c7"
+      "salt": "37e2587091c32c6ae14c0ad2cd1a0efa",
+      "hash": "865220b14fd80f7699b65d1404cee161f51140f62c927305c355877ae9a79f947f2e681436a4e13f3a5ee0772e032f2acccfb53a7c7249e104b1130184b21d52"
     },
     {
       "id": "u-gdn-08",
@@ -1055,8 +1056,8 @@
       "name": "池田 慎一",
       "linkedId": "gdn-08",
       "classroomId": "cls-hanno",
-      "salt": "0c1537ba1b6c15264b48a9a46a3ba4ca",
-      "hash": "4598e30ba6bbacfb2368c95f64d8c365b273e65585f0854ad84653db6fcb1ee0cb388de45f73d4d55537b5a9de6caa9879bff01c29d134020fcf8555a673c33a"
+      "salt": "32da1f6e8d809d3cba642d2e41e63e7f",
+      "hash": "56844fc57eacd9995732abac97305e1a51c3529798334825a430891c7865260519f8a64d03e8c0610055389e049436d395ddf74b066e37b076dcb3de2086a0d5"
     },
     {
       "id": "u-stu-09",
@@ -1065,8 +1066,8 @@
       "name": "橋本 咲良",
       "linkedId": "stu-09",
       "classroomId": "cls-hanno",
-      "salt": "3beb8b2d4c66bc9efd6d02232bd1df83",
-      "hash": "0cf05255b0ad4b4eaa19080a03d2452aa0f40aab8d83a0e87cbc4c94b444c658b07cda53a87560cdf302a08770c0305d50d8e7d933963a4bc96a27b331049437"
+      "salt": "7415e1a977e08d8040998072388a6939",
+      "hash": "a9907b31215977b5e67af92be61e9cee4cddf17f3da2e758499d5bc97296c44bb1f494ccfbf57e3f4e26da1e1072fcfe74e941e9a6b8250193ab942d9980e34d"
     },
     {
       "id": "u-gdn-09",
@@ -1075,8 +1076,8 @@
       "name": "橋本 由美",
       "linkedId": "gdn-09",
       "classroomId": "cls-hanno",
-      "salt": "0e1a944ca44fddd71620896c7d4d5db3",
-      "hash": "566f16b09f1e0285362a46c302b7e32045526017bc17ec82c874a49e644011e23d4ae8189ce1b1920a3310e1ef896a3c617631dbc1d70a1f1920b2840a68546c"
+      "salt": "1b2c049436e1aff04d9eb79a3b03fcb5",
+      "hash": "5ac387cede55577eaa5b4f7605c6e40326af4fa4493a329d5d4ba0c8e907d1de4f189359a968a70873df714ca69b938131c66547bf3e8e93b137a4cd41a6db25"
     },
     {
       "id": "u-stu-10",
@@ -1085,8 +1086,8 @@
       "name": "阿部 莉子",
       "linkedId": "stu-10",
       "classroomId": "cls-hanno",
-      "salt": "dbcf54d498876ee0249c3eba1ef7534a",
-      "hash": "b196c66fa10b2e3d4b50476bbcd84134703b614b4bb45818433601d80179ceac54c60f3ace46bf95a87d58121d2270df5a28e634b95b5f7a732afb08cecb4d6c"
+      "salt": "fb595051cb9b2970160dabef477c58c4",
+      "hash": "0ad56c6ef147b84b9e1bbfca9e2f577fbcc7fd489d35f6e7ff59e7095fb727fa616a902e1056adb8cf78a6ed8533078fc100c68d2e94ba92128c098e78570be7"
     },
     {
       "id": "u-gdn-10",
@@ -1095,8 +1096,8 @@
       "name": "阿部 剛",
       "linkedId": "gdn-10",
       "classroomId": "cls-hanno",
-      "salt": "63fa070ace5e19efcdf3e0b2ac643ead",
-      "hash": "daba9d89bc6888da8ec1ea47c1207aa47a3888f28ee1f8bcf53538dc2703e9633f9ad1ba358752d7ba89556e80d2f5f4cca8e64803e853659eacb6bcd6ede304"
+      "salt": "babb86fd6d6aab058d1b8a0f7aef525d",
+      "hash": "936eb8004a9f05b8938854572303c116b8ac9c779f1a50a5f2b8762df874c7494c88ba4be206fecc0d23f64842a425dde29103443413368acb1a13bfe03a4e45"
     },
     {
       "id": "u-stu-11",
@@ -1105,8 +1106,8 @@
       "name": "石川 葵",
       "linkedId": "stu-11",
       "classroomId": "cls-hanno",
-      "salt": "cb6fadd2157c7243fd5a81878525913b",
-      "hash": "bed7d87051290e99b40bfd9e68152af2b1edb5a3b3621b6f28356c5bcccd60213da071d2797bbbeda2bc2d16c9ec0dd3640388372e96ed6ababcd352a624e0bc"
+      "salt": "98ecb8f21ef7901eac2bc97cb52362c0",
+      "hash": "c2f59318b77209cd04365ff0b9ed9d8e2ee00e924b0f139912c3df5a80cd06df477d8120673afc162be05f1fcd55faca7aed610f620ca5ccd88c8bdf357955e0"
     },
     {
       "id": "u-gdn-11",
@@ -1115,8 +1116,8 @@
       "name": "石川 光男",
       "linkedId": "gdn-11",
       "classroomId": "cls-hanno",
-      "salt": "380797ccb47f8de51d66e337e023036a",
-      "hash": "820937c5510aa737d68c01cd249596ed5daf9a9ce88b7fedad16c1b2079eb1d8b40ae6bbe928c536f3a515bd36990a0f6d36cafe9803595c3afa7d6eb76cd83e"
+      "salt": "755a013b7822928221121ba0166f14ff",
+      "hash": "99e3bbf0f29b8b4226bdeaedd49cc4dad0909cb2011db8d668f2350ed9263aa3fe01e586c67e70ed3d06d419274677f9d2929a1bc7e90af1fd50f9cac1958bb3"
     },
     {
       "id": "u-stu-12",
@@ -1125,8 +1126,8 @@
       "name": "前田 悠真",
       "linkedId": "stu-12",
       "classroomId": "cls-hanno",
-      "salt": "7e4574cee32546c6848a5b218f71d33e",
-      "hash": "cc526e35d61abda7901c71304509a3d545f39ea570bd14513b63926d6f29ba08aa21246af219fc54f7ac544fbb02d0b93b2fe7b1e4b4fa5e444503ec85276131"
+      "salt": "03bc9af7e8304e771f481679b26bc130",
+      "hash": "eb70bfa031fff36a74097ead859dde7a63d74a1c34adba7462fda6cc2ca310e8ac01b5cc5d806eaf022eb270a7aac2a0f153b2cda7bb7d9993b2daebf661af68"
     },
     {
       "id": "u-gdn-12",
@@ -1135,8 +1136,8 @@
       "name": "前田 智子",
       "linkedId": "gdn-12",
       "classroomId": "cls-hanno",
-      "salt": "942f19863b940f0fd2129b0038383071",
-      "hash": "8d7f26bf220fb0168cd845c8ee61306673e2d5bce6dc40f5eaf32dde146dbcbeb0df69066c0fc4c5f6acb33a81b452aa2521cb4997aef8843562938d6dcef6ee"
+      "salt": "877a53f235d92c0e3f97582db4ff3cc4",
+      "hash": "75e654e3c22e294d4b1c8f113ee2d37fe8f2ab88459766dcca7dcc7108c43cf4e4490a697bfd77a52945c7c8e95587e9723a6344f580e507f19e341a0e39b6a3"
     },
     {
       "id": "u-stu-13",
@@ -1145,8 +1146,8 @@
       "name": "藤田 颯太",
       "linkedId": "stu-13",
       "classroomId": "cls-hanno",
-      "salt": "c01586e051ddaf5a1577f44be2961fda",
-      "hash": "2c77c1dd5d711fcc447bd14669f5ebbe43bb51dba0083a5188651868bcc8197254f0e12fb2489f18d739f6e2d795529544e1cb0289b0fe7f02af55bec052b45d"
+      "salt": "dd3443971226685ae155a899604e637b",
+      "hash": "aad3dead7f6e978e983fe43a986cfd3d12e5d9b1629da31d393cd150530322de9db9464b8b1f9a16ca529f3309bdf011e898334b0e518bc27cea49bc820b27eb"
     },
     {
       "id": "u-gdn-13",
@@ -1155,8 +1156,8 @@
       "name": "藤田 伸夫",
       "linkedId": "gdn-13",
       "classroomId": "cls-hanno",
-      "salt": "8ffa4aef2a51e68b82a38ccfec060f2f",
-      "hash": "c72c1085c3cf83ceae37ba11c0e75c93945ec52ee10f29f1e933ce9aaf0ec8a5dc245f36543bab4ca90f0c65c7e2a77cd6e627c4e104ebff6c0502a83bf55d18"
+      "salt": "f40a01c49d221eca739604e8dc2de268",
+      "hash": "5f109cd784d0269945da12f7cd96d47d1fd36b303864e95291d83c37c030d42001578ef993e27430c9911769401b5969684a397979edeb3cbf7156cba2e43ef5"
     },
     {
       "id": "u-stu-14",
@@ -1165,8 +1166,8 @@
       "name": "後藤 律",
       "linkedId": "stu-14",
       "classroomId": "cls-hanno",
-      "salt": "164ef276d23b7f28dbba52612cd3a488",
-      "hash": "1693f39a93ff6f039a0f3d5004460405e5229a4361f74b47a4f1b569b54431682af6c98735c42d0fc7c9046378fb2a9904ca3647eb3081174f7d22d3ff530610"
+      "salt": "771bd317fa7226e8fceb6b0d643200f5",
+      "hash": "f9ab60b35c2930b0cdf21e75026704621e813c6eddc43b07e0bba39060b36f9e2b69ad7ee139dbf1b85f5ad068ed357ba9e9b3934276743ee2fc4eb004c48688"
     },
     {
       "id": "u-gdn-14",
@@ -1175,8 +1176,8 @@
       "name": "後藤 香織",
       "linkedId": "gdn-14",
       "classroomId": "cls-hanno",
-      "salt": "f09c01663e36b3787f30abdbb51c4a43",
-      "hash": "f421abedbbe82120f799ab1c2fb6a84725e449b23a6cf6cc5d4cd4118f9af209a5f2773910b8f6c21d9f1386aad4271d3581c9805200ba583874c1eddc056745"
+      "salt": "0e21fe73001f0dbdaeadc94980438605",
+      "hash": "638892fd28e0673ffe156c8b9fe60c98d5393141551aa7165345c40047711aca935d2f8f7f105cb00cf1d99394a1fce4bb9fa3dc4c2ae59491bc73abc1404075"
     },
     {
       "id": "u-stu-15",
@@ -1185,8 +1186,8 @@
       "name": "岡田 澪",
       "linkedId": "stu-15",
       "classroomId": "cls-hanno",
-      "salt": "7dc9c000f911bdc5ba2f812461958860",
-      "hash": "5fddb3254b5bd926f9d9cc9d8d95b94d352e45080c9fd8bd63439e94c4a0de9f98d0e59c5400721924f15e04b8b505505731d8865cbddafb34eb2ce853428cd9"
+      "salt": "adb3051c4c7c816cc2ec3be8b81cd186",
+      "hash": "3389cac2b5dd9fdab09168a0d018e0ffdb824fea9757c7bacb73a41065de547f45058b8319063c64eda191d42eec20618be88c735a3d809205ca8a69664dc187"
     },
     {
       "id": "u-gdn-15",
@@ -1195,8 +1196,8 @@
       "name": "岡田 正樹",
       "linkedId": "gdn-15",
       "classroomId": "cls-hanno",
-      "salt": "b1e81894fd11bb4df952e56be095f9e3",
-      "hash": "4a3e0bddd7fde72582bfcac5ab5d6be9152115444763b3f71c492773a60db6beab50fb6094286ee678acab42212121aee6f6f8613f0f8fb66cc3e3588163e0b6"
+      "salt": "080f56c05e8f971fc3618b0d04833a6f",
+      "hash": "9a4853897b976d09672aa2d546a5d8310ac26279944b2e480e0ee2d33f3e24e098465fd370b4edd7fc9107055df0e7f1d097a74cb493c459eade4e976d7b0a8b"
     },
     {
       "id": "u-stu-16",
@@ -1205,8 +1206,8 @@
       "name": "長谷川 心春",
       "linkedId": "stu-16",
       "classroomId": "cls-hanno",
-      "salt": "057e5ee31546c7bcdc05100232c0c75e",
-      "hash": "aaf353aa6db8b57ea32b717e33641fd04d368cf84058d910f477b158616d6a05cc4d7b4cbaab004f1fece31e916522f6926f255dd9712600977a8d6813af0879"
+      "salt": "b40e5fa1807d2349950885063a4abc63",
+      "hash": "0622d13e7c4cb90d4f98fddc3f720b050103c61f68a96e56e0dc25575b6eb2e8ec93e450c52f9f3cf1d5f353d5fd94245ef337659e47cf7f1f4587209bfcf5ad"
     },
     {
       "id": "u-gdn-16",
@@ -1215,8 +1216,8 @@
       "name": "長谷川 悦子",
       "linkedId": "gdn-16",
       "classroomId": "cls-hanno",
-      "salt": "f1d2184a31a70b0bcfd937ef45d5f88e",
-      "hash": "a56722dc56e2016ff6d309b89626ce5b99ed1176ed42d85987090df389dceee4e6dcf2ac42bf6dce2af08f7bf84abcfb51151e9b0b0a7ac24f8a2d2026c9722c"
+      "salt": "39ae784d87f76b5b3c3d9b77fbc6c2ab",
+      "hash": "2d399724ca221961b5aad294e5dfafa93c428fd65a11d0e3c5fcbb67f9ef3f4a308f94ea5aa66a08109cefa6b9af8b4920a523c4f02e46afdf661730f001c6aa"
     },
     {
       "id": "u-stu-17",
@@ -1225,8 +1226,8 @@
       "name": "村上 楓",
       "linkedId": "stu-17",
       "classroomId": "cls-hanno",
-      "salt": "fcc3f80af2e380a5c7f4944953f8faba",
-      "hash": "d262ba9040abb6b299bf7cbaaf10940a8ed79c5db4bc39bba05b0b5dc6d6c409b9f39d37cf3f2d0d71d2d277e4def5bb98c8b11d5c4d038c748719e4d4d61f6a"
+      "salt": "ffeea3f1baf5be49a39c41ad5314aebc",
+      "hash": "a60efc58018eb8d71795a8063755b8b77ca2b6a1672dfa6714b909966a529f60738ae38ebfc03cfbd0ff5e21e74870fcff5505e829330c3fadb90f5cfe1973ec"
     },
     {
       "id": "u-gdn-17",
@@ -1235,8 +1236,8 @@
       "name": "村上 孝",
       "linkedId": "gdn-17",
       "classroomId": "cls-hanno",
-      "salt": "1bef679f5b9877f10943ab43e57ddfe7",
-      "hash": "335b1b91586710bf421c968c8172f209bec305b70aee5f574c5168074a50c467acb842ffd78b868511efaf9f51f03a07d37d74f3f26c82c6d93c04ef1c1196cb"
+      "salt": "17861bc8b12c3b4690658cd16c10b71c",
+      "hash": "11ac4412816260acb36bcf77924cf9b38fe58f40327814ff17486b178ce08f1bdafaf16fdd016e72ec3bf6214bda8163bac2086fdd96323849393de20e6ae790"
     },
     {
       "id": "u-stu-18",
@@ -1245,8 +1246,8 @@
       "name": "近藤 一花",
       "linkedId": "stu-18",
       "classroomId": "cls-hanno",
-      "salt": "3893643a0952f40fa45523ca4ed6576e",
-      "hash": "31009eb8ead934f94f4d4d4e54ab80641195019c71e7233bed5e0ae7405e1ec1e012b31eddf8a9ddbf80f2670080c6aec80a67e5bba61a39c71acea28c8f061b"
+      "salt": "fb07a56c6ef7e060a78946b53f20e77f",
+      "hash": "09f94bab4286625e196fc54a914d6e984eb81c177d96e7ed92f463b7411b35e701ce6e775239d4236b0d1797dfe1947667cec2f01dff863e864e9ebd196b1bcd"
     },
     {
       "id": "u-gdn-18",
@@ -1255,8 +1256,8 @@
       "name": "近藤 久美子",
       "linkedId": "gdn-18",
       "classroomId": "cls-hanno",
-      "salt": "9546bb17b50da8545d8a761bb13d2d11",
-      "hash": "00c24d647c929991aa2402fbcd64ba85f3be53ccad535ae05b23c7c691254e7fd42fe59db34cff00f813b7850b1591b66b26de45e66b46160ae41978621d51c6"
+      "salt": "6e23824c20148b42ff5ce4019ce56676",
+      "hash": "50d562bf16b28aae861ddf20d7c301f842ad13f09e21424d8c9c91788755e2e4b49c03deb98eaec0bd74c6ee2d55066a11a15c40fcef409e178e30841e8b29ee"
     },
     {
       "id": "u-stu-19",
@@ -1265,8 +1266,8 @@
       "name": "坂本 栞",
       "linkedId": "stu-19",
       "classroomId": "cls-hanno",
-      "salt": "83121205ee9ca991e0d50c6df4162c19",
-      "hash": "acaaecdc9e4d2bc4f225e52ad75bb150fe15e017d0f83b515b855db8849c765df90ffd9ceb36378a24d44d82e1be1191eac253d7ce2c7d4ff35ab673ce85c74a"
+      "salt": "954c79490be78dfc84dc7ae3db26fe79",
+      "hash": "ab424758b011722a7e549c33ef7c76146e418a35dcfdd7f5fbbd83a03550575ed00ff88c6d6ebf6d828b1edf7cec2b5baad6f4d4038030e8c4e007a1bf3d9ec0"
     },
     {
       "id": "u-gdn-19",
@@ -1275,8 +1276,8 @@
       "name": "坂本 英樹",
       "linkedId": "gdn-19",
       "classroomId": "cls-hanno",
-      "salt": "4c6043bb0d2fd68025ab4eab73976e1a",
-      "hash": "fd42a5c5cca872e659ae81676b99df6d8020fc9dbf597dde366cbdb7b7d0e30ba2785744d0345b7a15f6853afd43671924e7cbce5f65db69f2ae22605400e447"
+      "salt": "3fb03ba5c1d7353ac87d3e34178da438",
+      "hash": "0eca3253cacf4d158da86c46329e21e0c132763c0d7ef7a117fd3aea127bf66cc0744cad4f79d6f316e43b20860f14145678848857cd2fd91c8260dcf6341853"
     },
     {
       "id": "u-stu-20",
@@ -1285,8 +1286,8 @@
       "name": "遠藤 悠",
       "linkedId": "stu-20",
       "classroomId": "cls-hanno",
-      "salt": "8839a409c7eb8ab1d65dbc4076734664",
-      "hash": "0b231f82ed2ba2462967254e3c8e1d6c4412bbf5dfe12958f542915d5145ea568cf10a23c6d9250379aea18d63c9df9688bb41d045b0e050c049de9122994403"
+      "salt": "fce197766e9ca9a47422f2f9139e21da",
+      "hash": "b5a5b87d8304f7725094154641f4fb839fca9ea65e8f2cc258f8be1d86b36a91c21b8af83bb5882f58d21dd20a837247ab57e1c920df7485049c1acb7e1f3fe5"
     },
     {
       "id": "u-gdn-20",
@@ -1295,14 +1296,14 @@
       "name": "遠藤 純子",
       "linkedId": "gdn-20",
       "classroomId": "cls-hanno",
-      "salt": "e5527afd50c99106202a2e8c9bf8c5c8",
-      "hash": "c4ac0ae3b407124dbe386f7339c777f7a8af2cc4070e587ced632d8bf915483cdbf955d63167af23cc0ad0f411ed656c35e7406841331920b2b788f7d5be1fe9"
+      "salt": "b01cdde2ef462bb4a47e8e0bfa846a03",
+      "hash": "2ea3461689004ffd80c12c08e5ef17ceeb9df6de2f8f4a5278bca4dbefd348bacfa55d031d08d9f5e8f0be3d29012a7fab144a67a8c308145115f9c2c1aab65a"
     }
   ],
   "lessons": [
     {
       "id": "les-01",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1320,7 +1321,7 @@
     },
     {
       "id": "les-02",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1338,7 +1339,7 @@
     },
     {
       "id": "les-03",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -1356,7 +1357,7 @@
     },
     {
       "id": "les-04",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -1374,7 +1375,7 @@
     },
     {
       "id": "les-05",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1392,7 +1393,7 @@
     },
     {
       "id": "les-06",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1410,7 +1411,7 @@
     },
     {
       "id": "les-07",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -1428,7 +1429,7 @@
     },
     {
       "id": "les-08",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -1446,7 +1447,7 @@
     },
     {
       "id": "les-09",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1464,7 +1465,7 @@
     },
     {
       "id": "les-10",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1482,7 +1483,7 @@
     },
     {
       "id": "les-11",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -1500,7 +1501,7 @@
     },
     {
       "id": "les-12",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -1518,7 +1519,7 @@
     },
     {
       "id": "les-13",
-      "date": "2026-07-04",
+      "date": "2026-07-05",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1536,7 +1537,7 @@
     },
     {
       "id": "les-14",
-      "date": "2026-07-04",
+      "date": "2026-07-05",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1554,7 +1555,7 @@
     },
     {
       "id": "les-15",
-      "date": "2026-07-04",
+      "date": "2026-07-05",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -1572,7 +1573,7 @@
     },
     {
       "id": "les-16",
-      "date": "2026-07-04",
+      "date": "2026-07-05",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -1590,7 +1591,7 @@
     },
     {
       "id": "les-17",
-      "date": "2026-07-05",
+      "date": "2026-07-06",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1608,7 +1609,7 @@
     },
     {
       "id": "les-18",
-      "date": "2026-07-05",
+      "date": "2026-07-06",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1626,7 +1627,7 @@
     },
     {
       "id": "les-19",
-      "date": "2026-07-05",
+      "date": "2026-07-06",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -1644,7 +1645,7 @@
     },
     {
       "id": "les-20",
-      "date": "2026-07-05",
+      "date": "2026-07-06",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -1662,7 +1663,7 @@
     },
     {
       "id": "les-21",
-      "date": "2026-07-06",
+      "date": "2026-07-07",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1680,7 +1681,7 @@
     },
     {
       "id": "les-22",
-      "date": "2026-07-06",
+      "date": "2026-07-07",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1698,7 +1699,7 @@
     },
     {
       "id": "les-23",
-      "date": "2026-07-06",
+      "date": "2026-07-07",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -1716,7 +1717,7 @@
     },
     {
       "id": "les-24",
-      "date": "2026-07-06",
+      "date": "2026-07-07",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -1734,7 +1735,7 @@
     },
     {
       "id": "les-25",
-      "date": "2026-07-07",
+      "date": "2026-07-08",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1752,7 +1753,7 @@
     },
     {
       "id": "les-26",
-      "date": "2026-07-07",
+      "date": "2026-07-08",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1770,7 +1771,7 @@
     },
     {
       "id": "les-27",
-      "date": "2026-07-07",
+      "date": "2026-07-08",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -1788,7 +1789,7 @@
     },
     {
       "id": "les-28",
-      "date": "2026-07-07",
+      "date": "2026-07-08",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -1806,7 +1807,7 @@
     },
     {
       "id": "les-29",
-      "date": "2026-07-08",
+      "date": "2026-07-09",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1824,7 +1825,7 @@
     },
     {
       "id": "les-30",
-      "date": "2026-07-08",
+      "date": "2026-07-09",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1842,7 +1843,7 @@
     },
     {
       "id": "les-31",
-      "date": "2026-07-08",
+      "date": "2026-07-09",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -1860,7 +1861,7 @@
     },
     {
       "id": "les-32",
-      "date": "2026-07-08",
+      "date": "2026-07-09",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -1878,7 +1879,7 @@
     },
     {
       "id": "les-33",
-      "date": "2026-07-09",
+      "date": "2026-07-10",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1896,7 +1897,7 @@
     },
     {
       "id": "les-34",
-      "date": "2026-07-09",
+      "date": "2026-07-10",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1914,7 +1915,7 @@
     },
     {
       "id": "les-35",
-      "date": "2026-07-09",
+      "date": "2026-07-10",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -1932,7 +1933,7 @@
     },
     {
       "id": "les-36",
-      "date": "2026-07-09",
+      "date": "2026-07-10",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -1950,7 +1951,7 @@
     },
     {
       "id": "les-37",
-      "date": "2026-07-10",
+      "date": "2026-07-11",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -1968,7 +1969,7 @@
     },
     {
       "id": "les-38",
-      "date": "2026-07-10",
+      "date": "2026-07-11",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -1986,7 +1987,7 @@
     },
     {
       "id": "les-39",
-      "date": "2026-07-10",
+      "date": "2026-07-11",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2004,7 +2005,7 @@
     },
     {
       "id": "les-40",
-      "date": "2026-07-10",
+      "date": "2026-07-11",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2022,7 +2023,7 @@
     },
     {
       "id": "les-41",
-      "date": "2026-07-11",
+      "date": "2026-07-12",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2040,7 +2041,7 @@
     },
     {
       "id": "les-42",
-      "date": "2026-07-11",
+      "date": "2026-07-12",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2058,7 +2059,7 @@
     },
     {
       "id": "les-43",
-      "date": "2026-07-11",
+      "date": "2026-07-12",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2076,7 +2077,7 @@
     },
     {
       "id": "les-44",
-      "date": "2026-07-11",
+      "date": "2026-07-12",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2094,7 +2095,7 @@
     },
     {
       "id": "les-45",
-      "date": "2026-07-12",
+      "date": "2026-07-13",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2112,7 +2113,7 @@
     },
     {
       "id": "les-46",
-      "date": "2026-07-12",
+      "date": "2026-07-13",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2130,7 +2131,7 @@
     },
     {
       "id": "les-47",
-      "date": "2026-07-12",
+      "date": "2026-07-13",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2148,7 +2149,7 @@
     },
     {
       "id": "les-48",
-      "date": "2026-07-12",
+      "date": "2026-07-13",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2166,7 +2167,7 @@
     },
     {
       "id": "les-49",
-      "date": "2026-07-13",
+      "date": "2026-07-14",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2184,7 +2185,7 @@
     },
     {
       "id": "les-50",
-      "date": "2026-07-13",
+      "date": "2026-07-14",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2202,7 +2203,7 @@
     },
     {
       "id": "les-51",
-      "date": "2026-07-13",
+      "date": "2026-07-14",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2220,7 +2221,7 @@
     },
     {
       "id": "les-52",
-      "date": "2026-07-13",
+      "date": "2026-07-14",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2238,7 +2239,7 @@
     },
     {
       "id": "les-53",
-      "date": "2026-07-14",
+      "date": "2026-07-15",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2256,7 +2257,7 @@
     },
     {
       "id": "les-54",
-      "date": "2026-07-14",
+      "date": "2026-07-15",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2274,7 +2275,7 @@
     },
     {
       "id": "les-55",
-      "date": "2026-07-14",
+      "date": "2026-07-15",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2292,7 +2293,7 @@
     },
     {
       "id": "les-56",
-      "date": "2026-07-14",
+      "date": "2026-07-15",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2310,7 +2311,7 @@
     },
     {
       "id": "les-57",
-      "date": "2026-07-15",
+      "date": "2026-07-16",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2328,7 +2329,7 @@
     },
     {
       "id": "les-58",
-      "date": "2026-07-15",
+      "date": "2026-07-16",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2346,7 +2347,7 @@
     },
     {
       "id": "les-59",
-      "date": "2026-07-15",
+      "date": "2026-07-16",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2364,7 +2365,7 @@
     },
     {
       "id": "les-60",
-      "date": "2026-07-15",
+      "date": "2026-07-16",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2382,7 +2383,7 @@
     },
     {
       "id": "les-61",
-      "date": "2026-07-16",
+      "date": "2026-07-17",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2400,7 +2401,7 @@
     },
     {
       "id": "les-62",
-      "date": "2026-07-16",
+      "date": "2026-07-17",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2418,7 +2419,7 @@
     },
     {
       "id": "les-63",
-      "date": "2026-07-16",
+      "date": "2026-07-17",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2436,7 +2437,7 @@
     },
     {
       "id": "les-64",
-      "date": "2026-07-16",
+      "date": "2026-07-17",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2454,7 +2455,7 @@
     },
     {
       "id": "les-65",
-      "date": "2026-07-17",
+      "date": "2026-07-18",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2472,7 +2473,7 @@
     },
     {
       "id": "les-66",
-      "date": "2026-07-17",
+      "date": "2026-07-18",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2490,7 +2491,7 @@
     },
     {
       "id": "les-67",
-      "date": "2026-07-17",
+      "date": "2026-07-18",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2508,7 +2509,7 @@
     },
     {
       "id": "les-68",
-      "date": "2026-07-17",
+      "date": "2026-07-18",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2526,7 +2527,7 @@
     },
     {
       "id": "les-69",
-      "date": "2026-07-18",
+      "date": "2026-07-19",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2544,7 +2545,7 @@
     },
     {
       "id": "les-70",
-      "date": "2026-07-18",
+      "date": "2026-07-19",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2562,7 +2563,7 @@
     },
     {
       "id": "les-71",
-      "date": "2026-07-18",
+      "date": "2026-07-19",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2580,7 +2581,7 @@
     },
     {
       "id": "les-72",
-      "date": "2026-07-18",
+      "date": "2026-07-19",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2598,7 +2599,7 @@
     },
     {
       "id": "les-73",
-      "date": "2026-07-19",
+      "date": "2026-07-20",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2616,7 +2617,7 @@
     },
     {
       "id": "les-74",
-      "date": "2026-07-19",
+      "date": "2026-07-20",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2634,7 +2635,7 @@
     },
     {
       "id": "les-75",
-      "date": "2026-07-19",
+      "date": "2026-07-20",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2652,7 +2653,7 @@
     },
     {
       "id": "les-76",
-      "date": "2026-07-19",
+      "date": "2026-07-20",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2670,7 +2671,7 @@
     },
     {
       "id": "les-77",
-      "date": "2026-07-20",
+      "date": "2026-07-21",
       "period": 1,
       "start": "16:00",
       "end": "17:20",
@@ -2688,7 +2689,7 @@
     },
     {
       "id": "les-78",
-      "date": "2026-07-20",
+      "date": "2026-07-21",
       "period": 2,
       "start": "17:30",
       "end": "18:50",
@@ -2706,7 +2707,7 @@
     },
     {
       "id": "les-79",
-      "date": "2026-07-20",
+      "date": "2026-07-21",
       "period": 3,
       "start": "19:00",
       "end": "20:20",
@@ -2724,7 +2725,7 @@
     },
     {
       "id": "les-80",
-      "date": "2026-07-20",
+      "date": "2026-07-21",
       "period": 4,
       "start": "20:30",
       "end": "21:50",
@@ -2746,7 +2747,7 @@
       "id": "rec-01",
       "lessonId": "les-01",
       "studentId": "stu-01",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 1,
       "subject": "社会",
       "teacherId": "tea-07",
@@ -2762,13 +2763,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-07",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-02",
       "lessonId": "les-01",
       "studentId": "stu-07",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 1,
       "subject": "社会",
       "teacherId": "tea-07",
@@ -2784,13 +2785,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-07",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-03",
       "lessonId": "les-01",
       "studentId": "stu-14",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 1,
       "subject": "社会",
       "teacherId": "tea-07",
@@ -2806,13 +2807,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-07",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-04",
       "lessonId": "les-02",
       "studentId": "stu-05",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 2,
       "subject": "社会",
       "teacherId": "tea-10",
@@ -2828,13 +2829,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-10",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-05",
       "lessonId": "les-02",
       "studentId": "stu-11",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 2,
       "subject": "社会",
       "teacherId": "tea-10",
@@ -2850,13 +2851,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-10",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-06",
       "lessonId": "les-02",
       "studentId": "stu-18",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 2,
       "subject": "社会",
       "teacherId": "tea-10",
@@ -2869,16 +2870,16 @@
       "attachments": [],
       "sharedWithStudent": true,
       "sharedWithGuardian": true,
-      "confirmedByStudentAt": "2026-07-01",
+      "confirmedByStudentAt": "2026-07-02",
       "confirmedByGuardianAt": null,
       "createdBy": "tea-10",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-07",
       "lessonId": "les-03",
       "studentId": "stu-09",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 3,
       "subject": "国語",
       "teacherId": "tea-03",
@@ -2894,13 +2895,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-03",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-08",
       "lessonId": "les-03",
       "studentId": "stu-15",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 3,
       "subject": "国語",
       "teacherId": "tea-03",
@@ -2916,13 +2917,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-03",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-09",
       "lessonId": "les-03",
       "studentId": "stu-02",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 3,
       "subject": "国語",
       "teacherId": "tea-03",
@@ -2938,13 +2939,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-03",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-10",
       "lessonId": "les-04",
       "studentId": "stu-13",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 4,
       "subject": "数学",
       "teacherId": "tea-06",
@@ -2960,13 +2961,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-06",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-11",
       "lessonId": "les-04",
       "studentId": "stu-19",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 4,
       "subject": "数学",
       "teacherId": "tea-06",
@@ -2982,13 +2983,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-06",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-12",
       "lessonId": "les-04",
       "studentId": "stu-06",
-      "date": "2026-07-01",
+      "date": "2026-07-02",
       "period": 4,
       "subject": "数学",
       "teacherId": "tea-06",
@@ -3001,16 +3002,16 @@
       "attachments": [],
       "sharedWithStudent": true,
       "sharedWithGuardian": true,
-      "confirmedByStudentAt": "2026-07-01",
+      "confirmedByStudentAt": "2026-07-02",
       "confirmedByGuardianAt": null,
       "createdBy": "tea-06",
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "rec-13",
       "lessonId": "les-05",
       "studentId": "stu-06",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 1,
       "subject": "数学",
       "teacherId": "tea-04",
@@ -3026,13 +3027,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-04",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-14",
       "lessonId": "les-05",
       "studentId": "stu-12",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 1,
       "subject": "数学",
       "teacherId": "tea-04",
@@ -3048,13 +3049,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-04",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-15",
       "lessonId": "les-05",
       "studentId": "stu-19",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 1,
       "subject": "数学",
       "teacherId": "tea-04",
@@ -3070,13 +3071,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-04",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-16",
       "lessonId": "les-06",
       "studentId": "stu-10",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 2,
       "subject": "国語",
       "teacherId": "tea-07",
@@ -3092,13 +3093,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-07",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-17",
       "lessonId": "les-06",
       "studentId": "stu-16",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 2,
       "subject": "国語",
       "teacherId": "tea-07",
@@ -3114,13 +3115,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-07",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-18",
       "lessonId": "les-06",
       "studentId": "stu-03",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 2,
       "subject": "国語",
       "teacherId": "tea-07",
@@ -3133,16 +3134,16 @@
       "attachments": [],
       "sharedWithStudent": true,
       "sharedWithGuardian": true,
-      "confirmedByStudentAt": "2026-07-02",
+      "confirmedByStudentAt": "2026-07-03",
       "confirmedByGuardianAt": null,
       "createdBy": "tea-07",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-19",
       "lessonId": "les-07",
       "studentId": "stu-14",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 3,
       "subject": "国語",
       "teacherId": "tea-10",
@@ -3158,13 +3159,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-10",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-20",
       "lessonId": "les-07",
       "studentId": "stu-20",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 3,
       "subject": "国語",
       "teacherId": "tea-10",
@@ -3180,13 +3181,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-10",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-21",
       "lessonId": "les-07",
       "studentId": "stu-07",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 3,
       "subject": "国語",
       "teacherId": "tea-10",
@@ -3202,13 +3203,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-10",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-22",
       "lessonId": "les-08",
       "studentId": "stu-18",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 4,
       "subject": "社会",
       "teacherId": "tea-03",
@@ -3224,13 +3225,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-03",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-23",
       "lessonId": "les-08",
       "studentId": "stu-04",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 4,
       "subject": "社会",
       "teacherId": "tea-03",
@@ -3246,13 +3247,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-03",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-24",
       "lessonId": "les-08",
       "studentId": "stu-11",
-      "date": "2026-07-02",
+      "date": "2026-07-03",
       "period": 4,
       "subject": "社会",
       "teacherId": "tea-03",
@@ -3265,16 +3266,16 @@
       "attachments": [],
       "sharedWithStudent": true,
       "sharedWithGuardian": true,
-      "confirmedByStudentAt": "2026-07-02",
+      "confirmedByStudentAt": "2026-07-03",
       "confirmedByGuardianAt": null,
       "createdBy": "tea-03",
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "rec-25",
       "lessonId": "les-09",
       "studentId": "stu-11",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 1,
       "subject": "数学",
       "teacherId": "tea-01",
@@ -3290,13 +3291,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-01",
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     },
     {
       "id": "rec-26",
       "lessonId": "les-09",
       "studentId": "stu-17",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 1,
       "subject": "数学",
       "teacherId": "tea-01",
@@ -3312,13 +3313,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-01",
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     },
     {
       "id": "rec-27",
       "lessonId": "les-09",
       "studentId": "stu-04",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 1,
       "subject": "数学",
       "teacherId": "tea-01",
@@ -3334,13 +3335,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-01",
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     },
     {
       "id": "rec-28",
       "lessonId": "les-10",
       "studentId": "stu-15",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 2,
       "subject": "数学",
       "teacherId": "tea-04",
@@ -3356,13 +3357,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-04",
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     },
     {
       "id": "rec-29",
       "lessonId": "les-10",
       "studentId": "stu-01",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 2,
       "subject": "数学",
       "teacherId": "tea-04",
@@ -3378,13 +3379,13 @@
       "confirmedByStudentAt": null,
       "confirmedByGuardianAt": null,
       "createdBy": "tea-04",
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     },
     {
       "id": "rec-30",
       "lessonId": "les-10",
       "studentId": "stu-08",
-      "date": "2026-07-03",
+      "date": "2026-07-04",
       "period": 2,
       "subject": "数学",
       "teacherId": "tea-04",
@@ -3397,10 +3398,10 @@
       "attachments": [],
       "sharedWithStudent": true,
       "sharedWithGuardian": true,
-      "confirmedByStudentAt": "2026-07-03",
+      "confirmedByStudentAt": "2026-07-04",
       "confirmedByGuardianAt": null,
       "createdBy": "tea-04",
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     }
   ],
   "notices": [
@@ -3411,18 +3412,22 @@
       "body": "7月下旬からの夏期講習について、希望調査を順次ご案内します。詳細は各担当までお問い合わせください。",
       "audience": "all",
       "createdBy": "adm-1",
-      "createdAt": "2026-07-11T10:00:00",
-      "readBy": []
+      "createdAt": "2026-07-12T10:00:00",
+      "readBy": [
+        "u-tea-01"
+      ]
     },
     {
       "id": "not-2",
       "classroomId": "cls-hanno",
       "title": "第2教室の空調点検について",
-      "body": "2026-07-16の午前中に空調点検を行います。授業への影響はありません。",
+      "body": "2026-07-17の午前中に空調点検を行います。授業への影響はありません。",
       "audience": "all",
       "createdBy": "adm-1",
-      "createdAt": "2026-07-12T09:00:00",
-      "readBy": []
+      "createdAt": "2026-07-13T09:00:00",
+      "readBy": [
+        "u-tea-01"
+      ]
     },
     {
       "id": "not-3",
@@ -3431,56 +3436,58 @@
       "body": "授業当日中の入力にご協力ください。欠席された生徒には記録が自動で共有されます。",
       "audience": "teachers",
       "createdBy": "adm-1",
-      "createdAt": "2026-07-12T12:00:00",
-      "readBy": []
+      "createdAt": "2026-07-13T12:00:00",
+      "readBy": [
+        "u-tea-01"
+      ]
     }
   ],
   "attendanceEvents": [
     {
       "id": "att-01",
       "studentId": "stu-01",
-      "date": "2026-07-13",
-      "checkInAt": "2026-07-13T16:03:00",
-      "checkOutAt": "2026-07-13T17:35:00",
+      "date": "2026-07-14",
+      "checkInAt": "2026-07-14T16:03:00",
+      "checkOutAt": "2026-07-14T17:35:00",
       "byUserId": "u-adm-1"
     },
     {
       "id": "att-02",
       "studentId": "stu-07",
-      "date": "2026-07-13",
-      "checkInAt": "2026-07-13T17:04:00",
-      "checkOutAt": "2026-07-13T18:35:00",
+      "date": "2026-07-14",
+      "checkInAt": "2026-07-14T17:04:00",
+      "checkOutAt": "2026-07-14T18:35:00",
       "byUserId": "u-adm-1"
     },
     {
       "id": "att-03",
       "studentId": "stu-14",
-      "date": "2026-07-13",
-      "checkInAt": "2026-07-13T18:05:00",
+      "date": "2026-07-14",
+      "checkInAt": "2026-07-14T18:05:00",
       "checkOutAt": null,
       "byUserId": "u-adm-1"
     },
     {
       "id": "att-04",
       "studentId": "stu-05",
-      "date": "2026-07-13",
-      "checkInAt": "2026-07-13T16:06:00",
+      "date": "2026-07-14",
+      "checkInAt": "2026-07-14T16:06:00",
       "checkOutAt": null,
       "byUserId": "u-adm-1"
     },
     {
       "id": "att-05",
       "studentId": "stu-11",
-      "date": "2026-07-13",
-      "checkInAt": "2026-07-13T17:07:00",
+      "date": "2026-07-14",
+      "checkInAt": "2026-07-14T17:07:00",
       "checkOutAt": null,
       "byUserId": "u-adm-1"
     },
     {
       "id": "att-06",
       "studentId": "stu-18",
-      "date": "2026-07-13",
-      "checkInAt": "2026-07-13T18:08:00",
+      "date": "2026-07-14",
+      "checkInAt": "2026-07-14T18:08:00",
       "checkOutAt": null,
       "byUserId": "u-adm-1"
     }
@@ -3493,7 +3500,7 @@
       "refId": "rec-03",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "ntf-02",
@@ -3502,7 +3509,7 @@
       "refId": "rec-03",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "ntf-03",
@@ -3511,7 +3518,7 @@
       "refId": "rec-06",
       "text": "欠席の授業記録が共有されました。",
       "read": true,
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "ntf-04",
@@ -3520,7 +3527,7 @@
       "refId": "rec-06",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "ntf-05",
@@ -3529,7 +3536,7 @@
       "refId": "rec-09",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "ntf-06",
@@ -3538,7 +3545,7 @@
       "refId": "rec-09",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "ntf-07",
@@ -3547,7 +3554,7 @@
       "refId": "rec-12",
       "text": "欠席の授業記録が共有されました。",
       "read": true,
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "ntf-08",
@@ -3556,7 +3563,7 @@
       "refId": "rec-12",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-01T21:55:00"
+      "createdAt": "2026-07-02T21:55:00"
     },
     {
       "id": "ntf-09",
@@ -3565,7 +3572,7 @@
       "refId": "rec-15",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "ntf-10",
@@ -3574,7 +3581,7 @@
       "refId": "rec-15",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "ntf-11",
@@ -3583,7 +3590,7 @@
       "refId": "rec-18",
       "text": "欠席の授業記録が共有されました。",
       "read": true,
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "ntf-12",
@@ -3592,7 +3599,7 @@
       "refId": "rec-18",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "ntf-13",
@@ -3601,7 +3608,7 @@
       "refId": "rec-21",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "ntf-14",
@@ -3610,7 +3617,7 @@
       "refId": "rec-21",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "ntf-15",
@@ -3619,7 +3626,7 @@
       "refId": "rec-24",
       "text": "欠席の授業記録が共有されました。",
       "read": true,
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "ntf-16",
@@ -3628,7 +3635,7 @@
       "refId": "rec-24",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-02T21:55:00"
+      "createdAt": "2026-07-03T21:55:00"
     },
     {
       "id": "ntf-17",
@@ -3637,7 +3644,7 @@
       "refId": "rec-27",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     },
     {
       "id": "ntf-18",
@@ -3646,7 +3653,7 @@
       "refId": "rec-27",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     },
     {
       "id": "ntf-19",
@@ -3655,7 +3662,7 @@
       "refId": "rec-30",
       "text": "欠席の授業記録が共有されました。",
       "read": true,
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     },
     {
       "id": "ntf-20",
@@ -3664,94 +3671,142 @@
       "refId": "rec-30",
       "text": "欠席の授業記録が共有されました。",
       "read": false,
-      "createdAt": "2026-07-03T21:55:00"
+      "createdAt": "2026-07-04T21:55:00"
     },
     {
-      "id": "b9d3c8c5-04cd-404e-a9d3-82329fd5267c",
+      "id": "4beaf8ec-16d9-4bc6-b962-8770870a91c1",
+      "userId": "u-stu-08",
+      "type": "question",
+      "refId": "sq-6",
+      "text": "質問を講師が確認しています。",
+      "read": false,
+      "createdAt": "2026-07-13T23:30:04.773Z"
+    },
+    {
+      "id": "695b5532-8144-4a5a-8871-1063ad0caa08",
+      "userId": "u-stu-08",
+      "type": "question",
+      "refId": "sq-6",
+      "text": "質問に回答が届きました。",
+      "read": false,
+      "createdAt": "2026-07-13T23:30:04.775Z"
+    },
+    {
+      "id": "e766845a-4baf-48bb-9571-d7dd10c6abbe",
       "userId": "u-tea-01",
-      "type": "message",
-      "refId": "thr-1",
-      "text": "佐々木 隆 さんからメッセージが届きました。",
+      "type": "question",
+      "refId": "sq-dbf00ec1",
+      "text": "新しい質問が届きました（数学）。",
       "read": false,
-      "createdAt": "2026-07-13T09:21:49.813Z"
+      "createdAt": "2026-07-13T23:30:04.778Z"
     },
     {
-      "id": "7ea875a3-2dcc-44dc-aefd-1fd9a336e76c",
+      "id": "6df7246e-9813-42aa-8cac-ddc543208761",
+      "userId": "u-tea-04",
+      "type": "question",
+      "refId": "sq-dbf00ec1",
+      "text": "新しい質問が届きました（数学）。",
+      "read": false,
+      "createdAt": "2026-07-13T23:30:04.778Z"
+    },
+    {
+      "id": "5854acfb-5bc5-4656-a84f-e4ffa0055a8e",
+      "userId": "u-tea-01",
+      "type": "question",
+      "refId": "sq-6",
+      "text": "質問に追加の確認が届きました。",
+      "read": false,
+      "createdAt": "2026-07-13T23:30:28.214Z"
+    },
+    {
+      "id": "023082ab-d80c-411b-9ddd-1c5426710b26",
+      "userId": "u-tea-01",
+      "type": "question",
+      "refId": "sq-6",
+      "text": "質問が解決済みになりました。",
+      "read": false,
+      "createdAt": "2026-07-13T23:30:28.216Z"
+    },
+    {
+      "id": "9cffcd7e-0841-4f6d-bb3d-8c72dbc717cc",
       "userId": "u-tea-02",
-      "type": "message",
-      "refId": "thr-40b6bba8",
-      "text": "松田 拓也 さんからメッセージが届きました。",
+      "type": "supplementary",
+      "refId": "sbk-demo1",
+      "text": "佐々木 陽翔 さんが 7/15 3限の補習予約をキャンセルしました。",
       "read": false,
-      "createdAt": "2026-07-13T09:21:49.817Z"
+      "createdAt": "2026-07-14T04:03:48.723Z"
     },
     {
-      "id": "bd2ffd0f-1365-40d1-810b-06503df1163f",
-      "userId": "u-adm-1",
-      "type": "message",
-      "refId": "thr-40b6bba8",
-      "text": "松田 拓也 さんからメッセージが届きました。",
+      "id": "209fbaf1-dbd7-4a4f-97e2-98596691e930",
+      "userId": "u-tea-01",
+      "type": "supplementary",
+      "refId": "sbk-33d2b607",
+      "text": "佐々木 陽翔 さんが 7/20 3限（数学）の補習を予約しました。",
       "read": false,
-      "createdAt": "2026-07-13T09:21:49.817Z"
+      "createdAt": "2026-07-14T04:07:40.790Z"
     },
     {
-      "id": "39bf9471-79ed-4bc0-b723-57a7bda1b9db",
-      "userId": "u-adm-1",
-      "type": "message_report",
-      "refId": "thr-1",
-      "text": "メッセージが通報されました。内容をご確認ください。",
+      "id": "652d52ac-c591-4061-b3f0-ef7e346cf74f",
+      "userId": "u-stu-04",
+      "type": "question",
+      "refId": "sq-dbf00ec1",
+      "text": "質問を講師が確認しています。",
       "read": false,
-      "createdAt": "2026-07-13T09:21:49.822Z"
+      "createdAt": "2026-07-14T04:09:03.807Z"
     },
     {
-      "id": "a446e021-6e92-4a21-802c-49f2e7e35c70",
-      "userId": "u-adm-2",
-      "type": "message_report",
-      "refId": "thr-1",
-      "text": "メッセージが通報されました。内容をご確認ください。",
+      "id": "7039a6ae-fbe1-4d28-9044-56f071129e8b",
+      "userId": "u-stu-04",
+      "type": "question",
+      "refId": "sq-dbf00ec1",
+      "text": "質問に回答が届きました。",
       "read": false,
-      "createdAt": "2026-07-13T09:21:49.822Z"
+      "createdAt": "2026-07-14T04:09:09.432Z"
     },
     {
-      "id": "0d0acc49-3226-4cc1-962e-6d2af515b0d4",
-      "userId": "u-adm-1",
-      "type": "consultation",
-      "refId": "con-712a760b",
-      "text": "メッセージから相談・通報が転送されました。",
+      "id": "44c56288-86ad-43f5-8298-43a6ddc2ddf1",
+      "userId": "u-tea-05",
+      "type": "question",
+      "refId": "sq-73eb3735",
+      "text": "新しい質問が届きました（英語）。",
       "read": false,
-      "createdAt": "2026-07-13T09:21:49.825Z"
+      "createdAt": "2026-07-14T04:09:55.706Z"
     },
     {
-      "id": "804fdb6a-acd7-42bc-b1e3-fb4eeeab4516",
-      "userId": "u-adm-2",
-      "type": "consultation",
-      "refId": "con-712a760b",
-      "text": "メッセージから相談・通報が転送されました。",
+      "id": "885c1d53-882c-45a0-b0c9-4eb5a30fc6cc",
+      "userId": "u-tea-05",
+      "type": "question",
+      "refId": "sq-d7c17164",
+      "text": "新しい質問が届きました（英語）。",
       "read": false,
-      "createdAt": "2026-07-13T09:21:49.825Z"
+      "createdAt": "2026-07-15T06:37:19.509Z"
     },
     {
-      "id": "235f20f5-fc59-4a62-81cd-ada6e39be9dc",
-      "userId": "u-gdn-02",
-      "type": "message",
-      "refId": "thr-40b6bba8",
-      "text": "会話に追加されました。",
+      "id": "0c6947c6-f0e2-42ed-8c93-56204832123d",
+      "userId": "u-tea-01",
+      "type": "question",
+      "refId": "sq-a8065207",
+      "text": "新しい質問が届きました（数学）。",
       "read": false,
-      "createdAt": "2026-07-13T09:21:49.840Z"
-    },
-    {
-      "id": "29399bef-f872-4898-b8f9-17358f9875c0",
-      "userId": "u-gdn-01",
-      "type": "message",
-      "refId": "thr-1",
-      "text": "松田 拓也 さんからメッセージが届きました。",
-      "read": false,
-      "createdAt": "2026-07-13T09:21:49.842Z"
+      "createdAt": "2026-07-15T06:45:28.768Z"
     }
   ],
   "auditLogs": [
     {
-      "id": "9f606ea9-bde9-450a-875d-2ecd4b2d8448",
-      "at": "2026-07-13T09:21:49.611Z",
+      "id": "f0cc1fb3-3d23-4e83-b59f-2fd916a8911f",
+      "at": "2026-07-13T23:30:04.549Z",
+      "userId": "u-stu-04",
+      "role": "student",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "u-stu-04",
+      "meta": {
+        "scope": "family"
+      }
+    },
+    {
+      "id": "2f60c741-03b9-430e-9041-b5048bf4e7e7",
+      "at": "2026-07-13T23:30:04.607Z",
       "userId": "u-tea-01",
       "role": "teacher",
       "action": "login",
@@ -3762,20 +3817,8 @@
       }
     },
     {
-      "id": "4c1137df-0f9d-445a-8ec6-b1621a7b1a80",
-      "at": "2026-07-13T09:21:49.667Z",
-      "userId": "u-gdn-01",
-      "role": "guardian",
-      "action": "login",
-      "targetType": "user",
-      "targetId": "u-gdn-01",
-      "meta": {
-        "scope": "family"
-      }
-    },
-    {
-      "id": "8f41f398-289c-46e3-9c70-424ad0c914c3",
-      "at": "2026-07-13T09:21:49.730Z",
+      "id": "c2c6ed3a-9997-4215-b509-b4db98adf11b",
+      "at": "2026-07-13T23:30:04.687Z",
       "userId": "u-adm-1",
       "role": "classroom_admin",
       "action": "login",
@@ -3786,8 +3829,8 @@
       }
     },
     {
-      "id": "22f4f893-1f1c-4aee-8311-35c39852fdf1",
-      "at": "2026-07-13T09:21:49.803Z",
+      "id": "76029737-5a03-4f11-a566-e2239b864e17",
+      "at": "2026-07-13T23:30:04.764Z",
       "userId": "u-stu-02",
       "role": "student",
       "action": "login",
@@ -3798,92 +3841,89 @@
       }
     },
     {
-      "id": "f7c453b5-b664-46dd-b18b-433423670233",
-      "at": "2026-07-13T09:21:49.813Z",
-      "userId": "u-gdn-01",
-      "role": "guardian",
-      "action": "send_message",
-      "targetType": "thread",
-      "targetId": "thr-1",
+      "id": "e94706df-12c7-4b41-ab78-88f272afd3cb",
+      "at": "2026-07-13T23:30:04.773Z",
+      "userId": "u-tea-01",
+      "role": "teacher",
+      "action": "claim_question",
+      "targetType": "study_question",
+      "targetId": "sq-6",
       "meta": null
     },
     {
-      "id": "4a0a15ce-bcea-4f6d-b035-e5d3d6bc3697",
-      "at": "2026-07-13T09:21:49.817Z",
+      "id": "5054b9ce-0f93-49e6-ab0b-471b23df1e1b",
+      "at": "2026-07-13T23:30:04.775Z",
       "userId": "u-tea-01",
       "role": "teacher",
-      "action": "send_message",
-      "targetType": "thread",
-      "targetId": "thr-40b6bba8",
-      "meta": null
-    },
-    {
-      "id": "0510e38e-3d5c-4d03-b4a7-2801f7e8af8a",
-      "at": "2026-07-13T09:21:49.822Z",
-      "userId": "u-tea-01",
-      "role": "teacher",
-      "action": "report_message",
-      "targetType": "message",
-      "targetId": "msg-1",
-      "meta": null
-    },
-    {
-      "id": "c54376d6-af5e-48d5-881d-d81939bda48e",
-      "at": "2026-07-13T09:21:49.825Z",
-      "userId": "u-tea-01",
-      "role": "teacher",
-      "action": "forward_consultation",
-      "targetType": "consultation",
-      "targetId": "con-712a760b",
+      "action": "question_message",
+      "targetType": "study_question",
+      "targetId": "sq-6",
       "meta": {
-        "fromMessage": "msg-1"
+        "kind": "answer"
       }
     },
     {
-      "id": "87603cd5-4799-44da-a392-c613bce0cece",
-      "at": "2026-07-13T09:21:49.836Z",
-      "userId": "u-tea-01",
-      "role": "teacher",
-      "action": "delete_message",
-      "targetType": "message",
-      "targetId": "msg-2",
-      "meta": null
-    },
-    {
-      "id": "bb29b65d-dc11-491f-8111-7f61bbc12575",
-      "at": "2026-07-13T09:21:49.838Z",
-      "userId": "u-adm-1",
-      "role": "classroom_admin",
-      "action": "view_thread",
-      "targetType": "thread",
-      "targetId": "thr-1",
-      "meta": null
-    },
-    {
-      "id": "833e0a14-6ba9-486c-bec2-14f751cd7e4a",
-      "at": "2026-07-13T09:21:49.840Z",
-      "userId": "u-tea-01",
-      "role": "teacher",
-      "action": "add_participant",
-      "targetType": "thread",
-      "targetId": "thr-40b6bba8",
+      "id": "2b15f8fb-d89c-4ca5-b6f5-945d92f2b941",
+      "at": "2026-07-13T23:30:04.778Z",
+      "userId": "u-stu-04",
+      "role": "student",
+      "action": "create_question",
+      "targetType": "study_question",
+      "targetId": "sq-dbf00ec1",
       "meta": {
-        "added": "u-gdn-02"
+        "subject": "数学",
+        "routing": "open"
       }
     },
     {
-      "id": "272cb621-363d-442f-899f-6c775b32d7cc",
-      "at": "2026-07-13T09:21:49.842Z",
-      "userId": "u-tea-01",
-      "role": "teacher",
-      "action": "send_message",
-      "targetType": "thread",
-      "targetId": "thr-1",
+      "id": "ef455861-2a9b-4d33-bfba-a515d36fca18",
+      "at": "2026-07-13T23:30:28.207Z",
+      "userId": "u-stu-08",
+      "role": "student",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "u-stu-08",
+      "meta": {
+        "scope": "family"
+      }
+    },
+    {
+      "id": "19c5bb72-c2b4-46a5-bb7e-c43045d8d703",
+      "at": "2026-07-13T23:30:28.214Z",
+      "userId": "u-stu-08",
+      "role": "student",
+      "action": "question_message",
+      "targetType": "study_question",
+      "targetId": "sq-6",
+      "meta": {
+        "kind": "followup"
+      }
+    },
+    {
+      "id": "bc55be0d-0f03-45f8-8fa3-03f944f73965",
+      "at": "2026-07-13T23:30:28.216Z",
+      "userId": "u-stu-08",
+      "role": "student",
+      "action": "resolve_question",
+      "targetType": "study_question",
+      "targetId": "sq-6",
       "meta": null
     },
     {
-      "id": "6f6b03e3-a34a-45f8-9673-d04aa5ba8c9d",
-      "at": "2026-07-13T09:41:38.604Z",
+      "id": "53fcbb53-2f6b-470b-a04a-49d40fac6b11",
+      "at": "2026-07-13T23:32:23.478Z",
+      "userId": "u-tea-01",
+      "role": "teacher",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "u-tea-01",
+      "meta": {
+        "scope": "staff"
+      }
+    },
+    {
+      "id": "790a6091-dfcb-4a7a-adbe-3a4fa6db8660",
+      "at": "2026-07-14T03:18:05.245Z",
       "userId": "u-stu-01",
       "role": "student",
       "action": "login",
@@ -3891,6 +3931,172 @@
       "targetId": "u-stu-01",
       "meta": {
         "scope": "family"
+      }
+    },
+    {
+      "id": "8f81b1a2-b5c0-472d-a6a7-acbedf743d15",
+      "at": "2026-07-14T03:18:24.514Z",
+      "userId": "u-tea-01",
+      "role": "teacher",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "u-tea-01",
+      "meta": {
+        "scope": "staff"
+      }
+    },
+    {
+      "id": "c35a417b-e09e-4d73-908e-a87ac997a106",
+      "at": "2026-07-14T04:03:48.723Z",
+      "userId": "u-stu-01",
+      "role": "student",
+      "action": "cancel_supplementary_booking",
+      "targetType": "supplementary_booking",
+      "targetId": "sbk-demo1",
+      "meta": null
+    },
+    {
+      "id": "4b040f30-1064-4e3a-a5de-c516fe5e0ed2",
+      "at": "2026-07-14T04:05:41.639Z",
+      "userId": "u-tea-01",
+      "role": "teacher",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "u-tea-01",
+      "meta": {
+        "scope": "staff"
+      }
+    },
+    {
+      "id": "d6f40b29-51cb-494e-b23c-1b2fd266bac7",
+      "at": "2026-07-14T04:07:26.207Z",
+      "userId": "u-tea-01",
+      "role": "teacher",
+      "action": "close_supplementary_slot",
+      "targetType": "supplementary_slot",
+      "targetId": "sup-12",
+      "meta": null
+    },
+    {
+      "id": "59e61b99-31cc-490d-a560-33ff68644d58",
+      "at": "2026-07-14T04:07:40.790Z",
+      "userId": "u-stu-01",
+      "role": "student",
+      "action": "create_supplementary_booking",
+      "targetType": "supplementary_booking",
+      "targetId": "sbk-33d2b607",
+      "meta": {
+        "slotId": "sup-20",
+        "studentId": "stu-01"
+      }
+    },
+    {
+      "id": "f6f3fd9a-3f3e-4308-a0d7-63749073ff5f",
+      "at": "2026-07-14T04:09:03.807Z",
+      "userId": "u-tea-01",
+      "role": "teacher",
+      "action": "claim_question",
+      "targetType": "study_question",
+      "targetId": "sq-dbf00ec1",
+      "meta": null
+    },
+    {
+      "id": "951892ad-19b7-4a55-80ef-54708a577bd8",
+      "at": "2026-07-14T04:09:09.432Z",
+      "userId": "u-tea-01",
+      "role": "teacher",
+      "action": "question_message",
+      "targetType": "study_question",
+      "targetId": "sq-dbf00ec1",
+      "meta": {
+        "kind": "answer"
+      }
+    },
+    {
+      "id": "6c2034fe-b9c4-40af-88f2-684a59ffce15",
+      "at": "2026-07-14T04:09:55.706Z",
+      "userId": "u-stu-01",
+      "role": "student",
+      "action": "create_question",
+      "targetType": "study_question",
+      "targetId": "sq-73eb3735",
+      "meta": {
+        "subject": "英語",
+        "routing": "open"
+      }
+    },
+    {
+      "id": "ee3f9641-214e-4cbd-ad28-b85f1e6deb0a",
+      "at": "2026-07-14T07:04:52.802Z",
+      "userId": "u-stu-01",
+      "role": "student",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "u-stu-01",
+      "meta": {
+        "scope": "family"
+      }
+    },
+    {
+      "id": "4d7e8d26-fca2-464d-8469-233895c21d4d",
+      "at": "2026-07-15T06:36:04.899Z",
+      "userId": "u-stu-01",
+      "role": "student",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "u-stu-01",
+      "meta": {
+        "scope": "family"
+      }
+    },
+    {
+      "id": "f81b08aa-7825-438f-a603-321da295b30b",
+      "at": "2026-07-15T06:37:19.510Z",
+      "userId": "u-stu-01",
+      "role": "student",
+      "action": "create_question",
+      "targetType": "study_question",
+      "targetId": "sq-d7c17164",
+      "meta": {
+        "subject": "英語",
+        "routing": "assigned"
+      }
+    },
+    {
+      "id": "cfd3856c-8a0e-434c-87b6-5d71bafbf00a",
+      "at": "2026-07-15T06:38:49.505Z",
+      "userId": "u-tea-01",
+      "role": "teacher",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "u-tea-01",
+      "meta": {
+        "scope": "staff"
+      }
+    },
+    {
+      "id": "f711c81b-dbd1-40d4-bc64-2f2041662c4f",
+      "at": "2026-07-15T06:43:42.777Z",
+      "userId": "u-tea-01",
+      "role": "teacher",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "u-tea-01",
+      "meta": {
+        "scope": "staff"
+      }
+    },
+    {
+      "id": "6ce5a867-727b-4272-8085-9dc17789893a",
+      "at": "2026-07-15T06:45:28.768Z",
+      "userId": "u-stu-01",
+      "role": "student",
+      "action": "create_question",
+      "targetType": "study_question",
+      "targetId": "sq-a8065207",
+      "meta": {
+        "subject": "数学",
+        "routing": "assigned"
       }
     }
   ],
@@ -3911,13 +4117,13 @@
       "assigneeUserId": "u-adm-1",
       "responses": [
         {
-          "at": "2026-07-09T15:10:00",
+          "at": "2026-07-10T15:10:00",
           "byUserId": "u-adm-1",
           "text": "ご連絡ありがとうございます。担当講師と相談し、宿題量を調整しました。ご様子を見てまたお知らせください。",
           "status": "解決"
         }
       ],
-      "createdAt": "2026-07-08T09:30:00"
+      "createdAt": "2026-07-09T09:30:00"
     },
     {
       "id": "con-2",
@@ -3935,13 +4141,13 @@
       "assigneeUserId": "u-adm-1",
       "responses": [
         {
-          "at": "2026-07-12T18:00:00",
+          "at": "2026-07-13T18:00:00",
           "byUserId": "u-adm-1",
           "text": "教えてくれてありがとう。自習室の見回りを増やして様子を見ます。",
           "status": "対応中"
         }
       ],
-      "createdAt": "2026-07-11T20:15:00"
+      "createdAt": "2026-07-12T20:15:00"
     },
     {
       "id": "con-3",
@@ -3958,7 +4164,7 @@
       "status": "確認中",
       "assigneeUserId": "u-adm-1",
       "responses": [],
-      "createdAt": "2026-07-12T21:40:00"
+      "createdAt": "2026-07-13T21:40:00"
     },
     {
       "id": "con-4",
@@ -3975,7 +4181,7 @@
       "status": "未確認",
       "assigneeUserId": null,
       "responses": [],
-      "createdAt": "2026-07-13T17:05:00"
+      "createdAt": "2026-07-14T17:05:00"
     },
     {
       "id": "con-5",
@@ -3992,24 +4198,7 @@
       "status": "未確認",
       "assigneeUserId": null,
       "responses": [],
-      "createdAt": "2026-07-13T19:20:00"
-    },
-    {
-      "id": "con-712a760b",
-      "classroomId": "cls-hanno",
-      "createdByUserId": "u-tea-01",
-      "createdByRole": "teacher",
-      "anonymous": false,
-      "wantsReply": true,
-      "category": "その他",
-      "target": "メッセージからの転送",
-      "urgency": "中",
-      "body": "[メッセージから転送]\n送信者: 佐々木 隆\n内容: いつもお世話になっております。家庭学習の進め方について相談したいことがあります。",
-      "attachments": [],
-      "status": "未確認",
-      "assigneeUserId": null,
-      "responses": [],
-      "createdAt": "2026-07-13T09:21:49.825Z"
+      "createdAt": "2026-07-14T19:20:00"
     }
   ],
   "messageThreads": [
@@ -4023,11 +4212,11 @@
       ],
       "classroomId": "cls-hanno",
       "createdByUserId": "u-gdn-01",
-      "createdAt": "2026-07-11T20:00:00",
-      "lastMessageAt": "2026-07-13T09:21:49.842Z",
+      "createdAt": "2026-07-12T20:00:00",
+      "lastMessageAt": "2026-07-13T09:15:00",
       "reads": {
-        "u-gdn-01": "2026-07-13T09:21:49.813Z",
-        "u-tea-01": "2026-07-13T09:21:49.842Z"
+        "u-gdn-01": "2026-07-12T20:05:00",
+        "u-tea-01": "2026-07-13T09:15:00"
       }
     },
     {
@@ -4041,28 +4230,11 @@
       ],
       "classroomId": "cls-hanno",
       "createdByUserId": "u-adm-1",
-      "createdAt": "2026-07-12T12:00:00",
-      "lastMessageAt": "2026-07-12T12:00:00",
+      "createdAt": "2026-07-13T12:00:00",
+      "lastMessageAt": "2026-07-13T12:00:00",
       "reads": {
-        "u-adm-1": "2026-07-12T12:00:00"
-      }
-    },
-    {
-      "id": "thr-40b6bba8",
-      "type": "group",
-      "title": "テスト連絡",
-      "participantUserIds": [
-        "u-tea-01",
-        "u-tea-02",
-        "u-adm-1",
-        "u-gdn-02"
-      ],
-      "classroomId": "cls-hanno",
-      "createdByUserId": "u-tea-01",
-      "createdAt": "2026-07-13T09:21:49.817Z",
-      "lastMessageAt": "2026-07-13T09:21:49.817Z",
-      "reads": {
-        "u-tea-01": "2026-07-13T09:21:49.817Z"
+        "u-adm-1": "2026-07-13T12:00:00",
+        "u-tea-01": "2026-07-14T04:08:33.586Z"
       }
     }
   ],
@@ -4073,16 +4245,10 @@
       "senderUserId": "u-gdn-01",
       "body": "いつもお世話になっております。家庭学習の進め方について相談したいことがあります。",
       "attachments": [],
-      "createdAt": "2026-07-11T20:04:00",
+      "createdAt": "2026-07-12T20:04:00",
       "deleted": false,
       "readBy": [],
-      "reportedBy": [
-        {
-          "userId": "u-tea-01",
-          "at": "2026-07-13T09:21:49.822Z",
-          "reason": "テスト通報"
-        }
-      ]
+      "reportedBy": []
     },
     {
       "id": "msg-2",
@@ -4090,12 +4256,10 @@
       "senderUserId": "u-tea-01",
       "body": "ご連絡ありがとうございます。次回の授業後にお時間よろしいでしょうか。",
       "attachments": [],
-      "createdAt": "2026-07-12T09:15:00",
-      "deleted": true,
+      "createdAt": "2026-07-13T09:15:00",
+      "deleted": false,
       "readBy": [],
-      "reportedBy": [],
-      "deletedAt": "2026-07-13T09:21:49.836Z",
-      "deletedByUserId": "u-tea-01"
+      "reportedBy": []
     },
     {
       "id": "msg-3",
@@ -4103,55 +4267,1037 @@
       "senderUserId": "u-adm-1",
       "body": "来週のシフト希望を金曜までにご提出ください。よろしくお願いします。",
       "attachments": [],
-      "createdAt": "2026-07-12T12:00:00",
-      "deleted": false,
-      "readBy": [],
-      "reportedBy": []
-    },
-    {
-      "id": "msg-f4ff0556",
-      "threadId": "thr-1",
-      "senderUserId": "u-gdn-01",
-      "body": "ありがとうございます。次回よろしくお願いします。",
-      "attachments": [],
-      "createdAt": "2026-07-13T09:21:49.813Z",
-      "deleted": false,
-      "readBy": [],
-      "reportedBy": []
-    },
-    {
-      "id": "msg-69224f5b",
-      "threadId": "thr-40b6bba8",
-      "senderUserId": "u-tea-01",
-      "body": "グループの動作確認です。",
-      "attachments": [],
-      "createdAt": "2026-07-13T09:21:49.817Z",
-      "deleted": false,
-      "readBy": [],
-      "reportedBy": []
-    },
-    {
-      "id": "msg-d520190d",
-      "threadId": "thr-1",
-      "senderUserId": "u-tea-01",
-      "body": "画像",
-      "attachments": [
-        {
-          "name": "p.png",
-          "mime": "image/png",
-          "dataUrl": "data:image/png;base64,iVBORw0KGgo="
-        }
-      ],
-      "createdAt": "2026-07-13T09:21:49.842Z",
+      "createdAt": "2026-07-13T12:00:00",
       "deleted": false,
       "readBy": [],
       "reportedBy": []
     }
   ],
+  "studyQuestions": [
+    {
+      "id": "sq-1",
+      "number": "Q-0001",
+      "studentId": "stu-04",
+      "studentUserId": "u-stu-04",
+      "classroomId": "cls-hanno",
+      "subject": "数学",
+      "unit": "一次関数",
+      "title": "一次関数のグラフの傾きが分かりません",
+      "body": "y=2x+3 のグラフで、傾きが2になる理由が分かりません。表は書けました。",
+      "attempted": "表は作れました。",
+      "stuckPoint": "グラフの傾きの読み取り方。",
+      "material": "中学必修テキスト 数学",
+      "page": "58",
+      "problemNo": "大問2",
+      "dueAt": "2026-07-16",
+      "routing": "assigned",
+      "assignedTeacherId": "tea-01",
+      "status": "回答あり",
+      "attachments": [],
+      "createdAt": "2026-07-13T18:20:00",
+      "updatedAt": "2026-07-13T21:05:00",
+      "reads": {
+        "u-stu-04": "2026-07-13T18:20:00",
+        "u-tea-01": "2026-07-13T21:05:00"
+      }
+    },
+    {
+      "id": "sq-2",
+      "number": "Q-0002",
+      "studentId": "stu-05",
+      "studentUserId": "u-stu-05",
+      "classroomId": "cls-hanno",
+      "subject": "英語",
+      "unit": "現在完了",
+      "title": "現在完了の経験用法について",
+      "body": "have been と have gone の使い分けが分かりません。",
+      "attempted": "教科書の例文を読みました。",
+      "stuckPoint": "意味の違い。",
+      "material": "",
+      "page": "",
+      "problemNo": "",
+      "dueAt": "",
+      "routing": "open",
+      "assignedTeacherId": null,
+      "status": "回答待ち",
+      "attachments": [],
+      "createdAt": "2026-07-14T16:40:00",
+      "updatedAt": "2026-07-14T16:40:00",
+      "reads": {
+        "u-stu-05": "2026-07-14T16:40:00"
+      }
+    },
+    {
+      "id": "sq-3",
+      "number": "Q-0003",
+      "studentId": "stu-06",
+      "studentUserId": "u-stu-06",
+      "classroomId": "cls-hanno",
+      "subject": "数学",
+      "unit": "因数分解",
+      "title": "因数分解の解き方",
+      "body": "x^2-5x+6 の因数分解のやり方を教えてください。",
+      "attempted": "公式は覚えました。",
+      "stuckPoint": "数の組み合わせの見つけ方。",
+      "material": "ワーク数学",
+      "page": "30",
+      "problemNo": "(3)",
+      "dueAt": "2026-07-15",
+      "routing": "assigned",
+      "assignedTeacherId": "tea-01",
+      "status": "講師確認中",
+      "attachments": [],
+      "createdAt": "2026-07-14T17:10:00",
+      "updatedAt": "2026-07-14T19:30:00",
+      "reads": {
+        "u-stu-06": "2026-07-14T17:10:00",
+        "u-tea-01": "2026-07-14T19:30:00"
+      }
+    },
+    {
+      "id": "sq-4",
+      "number": "Q-0004",
+      "studentId": "stu-04",
+      "studentUserId": "u-stu-04",
+      "classroomId": "cls-hanno",
+      "subject": "理科",
+      "unit": "電流と回路",
+      "title": "オームの法則の計算",
+      "body": "抵抗の直列と並列で式が変わる理由が分かりません。",
+      "attempted": "直列は解けました。",
+      "stuckPoint": "並列の合成抵抗。",
+      "material": "",
+      "page": "",
+      "problemNo": "",
+      "dueAt": "",
+      "routing": "open",
+      "assignedTeacherId": "tea-01",
+      "status": "解決済み",
+      "attachments": [],
+      "createdAt": "2026-07-11T18:00:00",
+      "updatedAt": "2026-07-12T20:00:00",
+      "reads": {
+        "u-stu-04": "2026-07-12T20:10:00",
+        "u-tea-01": "2026-07-12T20:00:00"
+      }
+    },
+    {
+      "id": "sq-5",
+      "number": "Q-0005",
+      "studentId": "stu-07",
+      "studentUserId": "u-stu-07",
+      "classroomId": "cls-hanno",
+      "subject": "国語",
+      "unit": "古文",
+      "title": "古文の助動詞「けり」について",
+      "body": "「けり」の意味が複数あって混乱します。",
+      "attempted": "単語帳は確認しました。",
+      "stuckPoint": "文中での見分け方。",
+      "material": "古文単語帳",
+      "page": "12",
+      "problemNo": "",
+      "dueAt": "2026-07-17",
+      "routing": "assigned",
+      "assignedTeacherId": "tea-07",
+      "status": "追加確認中",
+      "attachments": [],
+      "createdAt": "2026-07-13T20:00:00",
+      "updatedAt": "2026-07-14T09:00:00",
+      "reads": {
+        "u-stu-07": "2026-07-14T09:05:00",
+        "u-tea-07": "2026-07-14T09:00:00"
+      }
+    },
+    {
+      "id": "sq-6",
+      "number": "Q-0006",
+      "studentId": "stu-08",
+      "studentUserId": "u-stu-08",
+      "classroomId": "cls-hanno",
+      "subject": "数学",
+      "unit": "二次関数",
+      "title": "二次関数の最大最小",
+      "body": "定義域があるときの最大最小の求め方が分かりません。",
+      "attempted": "グラフは描けました。",
+      "stuckPoint": "頂点が定義域外のとき。",
+      "material": "",
+      "page": "",
+      "problemNo": "",
+      "dueAt": "",
+      "routing": "open",
+      "assignedTeacherId": "tea-01",
+      "status": "解決済み",
+      "attachments": [],
+      "createdAt": "2026-07-14T19:45:00",
+      "updatedAt": "2026-07-13T23:30:28.216Z",
+      "reads": {
+        "u-stu-08": "2026-07-13T23:30:28.214Z",
+        "u-tea-01": "2026-07-13T23:30:04.775Z"
+      }
+    },
+    {
+      "id": "sq-dbf00ec1",
+      "number": "Q-0007",
+      "studentId": "stu-04",
+      "studentUserId": "u-stu-04",
+      "classroomId": "cls-hanno",
+      "subject": "数学",
+      "unit": "",
+      "title": "数学の質問",
+      "body": "分数の計算が分かりません",
+      "attempted": "",
+      "stuckPoint": "",
+      "material": "",
+      "page": "",
+      "problemNo": "",
+      "dueAt": "",
+      "routing": "open",
+      "assignedTeacherId": "tea-01",
+      "status": "回答あり",
+      "attachments": [],
+      "createdAt": "2026-07-13T23:30:04.777Z",
+      "updatedAt": "2026-07-14T04:09:09.432Z",
+      "reads": {
+        "u-stu-04": "2026-07-13T23:30:04.777Z",
+        "u-tea-01": "2026-07-14T04:09:09.434Z"
+      }
+    },
+    {
+      "id": "sq-73eb3735",
+      "number": "Q-0008",
+      "studentId": "stu-01",
+      "studentUserId": "u-stu-01",
+      "classroomId": "cls-hanno",
+      "subject": "英語",
+      "unit": "」」",
+      "title": "英語の質問",
+      "body": "」」",
+      "attempted": "",
+      "stuckPoint": "",
+      "material": "",
+      "page": "",
+      "problemNo": "",
+      "dueAt": "",
+      "routing": "open",
+      "assignedTeacherId": null,
+      "status": "回答待ち",
+      "attachments": [],
+      "createdAt": "2026-07-14T04:09:55.706Z",
+      "updatedAt": "2026-07-14T04:09:55.706Z",
+      "reads": {
+        "u-stu-01": "2026-07-14T04:09:55.711Z"
+      }
+    },
+    {
+      "id": "sq-d7c17164",
+      "number": "Q-0009",
+      "studentId": "stu-01",
+      "studentUserId": "u-stu-01",
+      "classroomId": "cls-hanno",
+      "subject": "英語",
+      "unit": "過去形",
+      "title": "過去形",
+      "body": "過去形",
+      "attempted": "わ",
+      "stuckPoint": "わ",
+      "material": "ｔｔｔｔ",
+      "page": "２２",
+      "problemNo": "１",
+      "dueAt": "",
+      "routing": "assigned",
+      "assignedTeacherId": null,
+      "status": "回答待ち",
+      "attachments": [],
+      "createdAt": "2026-07-15T06:37:19.479Z",
+      "updatedAt": "2026-07-15T06:37:19.479Z",
+      "reads": {
+        "u-stu-01": "2026-07-15T06:43:16.465Z"
+      }
+    },
+    {
+      "id": "sq-a8065207",
+      "number": "Q-0010",
+      "studentId": "stu-01",
+      "studentUserId": "u-stu-01",
+      "classroomId": "cls-hanno",
+      "subject": "数学",
+      "unit": "",
+      "title": "数学の質問",
+      "body": "関数",
+      "attempted": "",
+      "stuckPoint": "",
+      "material": "",
+      "page": "",
+      "problemNo": "",
+      "dueAt": "",
+      "routing": "assigned",
+      "assignedTeacherId": "tea-01",
+      "status": "回答待ち",
+      "attachments": [],
+      "createdAt": "2026-07-15T06:45:28.768Z",
+      "updatedAt": "2026-07-15T06:45:28.768Z",
+      "reads": {
+        "u-stu-01": "2026-07-15T06:45:28.774Z",
+        "u-tea-01": "2026-07-15T06:45:43.310Z"
+      }
+    }
+  ],
+  "studyQuestionMessages": [
+    {
+      "id": "sqm-1",
+      "questionId": "sq-1",
+      "senderUserId": "u-tea-01",
+      "senderRole": "teacher",
+      "kind": "answer",
+      "body": "傾きは「xが1増えるとyがいくつ増えるか」を表します。y=2x+3 では xが1増えるとyが2増えるので傾きは2です。表で確認してみましょう。",
+      "attachments": [],
+      "createdAt": "2026-07-13T21:05:00",
+      "deleted": false
+    },
+    {
+      "id": "sqm-2",
+      "questionId": "sq-4",
+      "senderUserId": "u-tea-01",
+      "senderRole": "teacher",
+      "kind": "answer",
+      "body": "並列は「1/R = 1/R1 + 1/R2」で合成します。電流が分かれて流れるためです。",
+      "attachments": [],
+      "createdAt": "2026-07-12T19:40:00",
+      "deleted": false
+    },
+    {
+      "id": "sqm-3",
+      "questionId": "sq-4",
+      "senderUserId": "u-stu-04",
+      "senderRole": "student",
+      "kind": "followup",
+      "body": "ありがとうございます！理解できました。",
+      "attachments": [],
+      "createdAt": "2026-07-12T20:05:00",
+      "deleted": false
+    },
+    {
+      "id": "sqm-4",
+      "questionId": "sq-5",
+      "senderUserId": "u-tea-07",
+      "senderRole": "teacher",
+      "kind": "answer",
+      "body": "「けり」は主に「過去（〜た）」と「詠嘆（〜だなあ）」です。会話文や和歌では詠嘆になりやすいです。",
+      "attachments": [],
+      "createdAt": "2026-07-13T20:40:00",
+      "deleted": false
+    },
+    {
+      "id": "sqm-5",
+      "questionId": "sq-5",
+      "senderUserId": "u-stu-07",
+      "senderRole": "student",
+      "kind": "followup",
+      "body": "和歌のときはいつも詠嘆になりますか？",
+      "attachments": [],
+      "createdAt": "2026-07-14T09:00:00",
+      "deleted": false
+    },
+    {
+      "id": "sqm-82a883c6",
+      "questionId": "sq-6",
+      "senderUserId": "u-tea-01",
+      "senderRole": "teacher",
+      "kind": "answer",
+      "body": "ここはこう考えます。",
+      "attachments": [],
+      "createdAt": "2026-07-13T23:30:04.775Z",
+      "deleted": false
+    },
+    {
+      "id": "sqm-e0f06df9",
+      "questionId": "sq-6",
+      "senderUserId": "u-stu-08",
+      "senderRole": "student",
+      "kind": "followup",
+      "body": "追加で聞きたいです",
+      "attachments": [],
+      "createdAt": "2026-07-13T23:30:28.214Z",
+      "deleted": false
+    },
+    {
+      "id": "sqm-d2ec5dd0",
+      "questionId": "sq-dbf00ec1",
+      "senderUserId": "u-tea-01",
+      "senderRole": "teacher",
+      "kind": "answer",
+      "body": "いいいいい",
+      "attachments": [],
+      "createdAt": "2026-07-14T04:09:09.432Z",
+      "deleted": false
+    }
+  ],
   "shiftAvailabilities": [],
   "studentAvailabilities": [],
   "schedules": [],
-  "supplementarySlots": [],
-  "supplementaryBookings": [],
+  "supplementarySlots": [
+    {
+      "id": "sup-01",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-02",
+      "date": "2026-07-15",
+      "period": 3,
+      "subjects": [
+        "英語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-02",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-02",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-04",
+      "date": "2026-07-15",
+      "period": 1,
+      "subjects": [
+        "数学"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-04",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-03",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-06",
+      "date": "2026-07-15",
+      "period": 3,
+      "subjects": [
+        "理科"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-06",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-04",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-10",
+      "date": "2026-07-15",
+      "period": 3,
+      "subjects": [
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-10",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-05",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-03",
+      "date": "2026-07-16",
+      "period": 1,
+      "subjects": [
+        "国語",
+        "社会"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-03",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-06",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-05",
+      "date": "2026-07-16",
+      "period": 3,
+      "subjects": [
+        "英語",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-05",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-07",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-07",
+      "date": "2026-07-16",
+      "period": 1,
+      "subjects": [
+        "社会",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-07",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-08",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-09",
+      "date": "2026-07-16",
+      "period": 3,
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-09",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-09",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-04",
+      "date": "2026-07-17",
+      "period": 3,
+      "subjects": [
+        "数学"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-04",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-10",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-06",
+      "date": "2026-07-17",
+      "period": 1,
+      "subjects": [
+        "理科"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-06",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-11",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-10",
+      "date": "2026-07-17",
+      "period": 1,
+      "subjects": [
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-10",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-12",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-01",
+      "date": "2026-07-18",
+      "period": 1,
+      "subjects": [
+        "数学",
+        "理科"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "closed",
+      "createdByUserId": "u-tea-01",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-13",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-03",
+      "date": "2026-07-18",
+      "period": 3,
+      "subjects": [
+        "国語",
+        "社会"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-03",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-14",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-05",
+      "date": "2026-07-18",
+      "period": 1,
+      "subjects": [
+        "英語",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-05",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-15",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-07",
+      "date": "2026-07-18",
+      "period": 3,
+      "subjects": [
+        "社会",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-07",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-16",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-04",
+      "date": "2026-07-19",
+      "period": 1,
+      "subjects": [
+        "数学"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-04",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-17",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-06",
+      "date": "2026-07-19",
+      "period": 3,
+      "subjects": [
+        "理科"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-06",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-18",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-08",
+      "date": "2026-07-19",
+      "period": 1,
+      "subjects": [
+        "英語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-08",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-19",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-10",
+      "date": "2026-07-19",
+      "period": 3,
+      "subjects": [
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-10",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-20",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-01",
+      "date": "2026-07-20",
+      "period": 3,
+      "subjects": [
+        "数学",
+        "理科"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-01",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-21",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-05",
+      "date": "2026-07-20",
+      "period": 3,
+      "subjects": [
+        "英語",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-05",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-22",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-07",
+      "date": "2026-07-20",
+      "period": 1,
+      "subjects": [
+        "社会",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-07",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-23",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-02",
+      "date": "2026-07-21",
+      "period": 1,
+      "subjects": [
+        "英語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-02",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-24",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-04",
+      "date": "2026-07-21",
+      "period": 3,
+      "subjects": [
+        "数学"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-04",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-25",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-06",
+      "date": "2026-07-21",
+      "period": 1,
+      "subjects": [
+        "理科"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-06",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-26",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-08",
+      "date": "2026-07-21",
+      "period": 3,
+      "subjects": [
+        "英語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-08",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-27",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-01",
+      "date": "2026-07-22",
+      "period": 1,
+      "subjects": [
+        "数学",
+        "理科"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-01",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-28",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-03",
+      "date": "2026-07-22",
+      "period": 3,
+      "subjects": [
+        "国語",
+        "社会"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-03",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-29",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-05",
+      "date": "2026-07-22",
+      "period": 1,
+      "subjects": [
+        "英語",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-05",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-30",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-07",
+      "date": "2026-07-22",
+      "period": 3,
+      "subjects": [
+        "社会",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-07",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-31",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-09",
+      "date": "2026-07-22",
+      "period": 1,
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-09",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-32",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-02",
+      "date": "2026-07-23",
+      "period": 3,
+      "subjects": [
+        "英語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-02",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-33",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-04",
+      "date": "2026-07-23",
+      "period": 1,
+      "subjects": [
+        "数学"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-04",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-34",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-06",
+      "date": "2026-07-23",
+      "period": 3,
+      "subjects": [
+        "理科"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-06",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-35",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-08",
+      "date": "2026-07-23",
+      "period": 1,
+      "subjects": [
+        "英語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-08",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-36",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-10",
+      "date": "2026-07-23",
+      "period": 3,
+      "subjects": [
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-10",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-37",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-01",
+      "date": "2026-07-24",
+      "period": 3,
+      "subjects": [
+        "数学",
+        "理科"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-01",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-38",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-03",
+      "date": "2026-07-24",
+      "period": 1,
+      "subjects": [
+        "国語",
+        "社会"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-03",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-39",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-05",
+      "date": "2026-07-24",
+      "period": 3,
+      "subjects": [
+        "英語",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-05",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-40",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-07",
+      "date": "2026-07-24",
+      "period": 1,
+      "subjects": [
+        "社会",
+        "国語"
+      ],
+      "capacity": 1,
+      "note": "欠席分の振替に対応します。",
+      "status": "open",
+      "createdByUserId": "u-tea-07",
+      "createdAt": "2026-07-14T09:00:00"
+    },
+    {
+      "id": "sup-41",
+      "classroomId": "cls-hanno",
+      "teacherId": "tea-09",
+      "date": "2026-07-24",
+      "period": 3,
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "capacity": 1,
+      "note": "",
+      "status": "open",
+      "createdByUserId": "u-tea-09",
+      "createdAt": "2026-07-14T09:00:00"
+    }
+  ],
+  "supplementaryBookings": [
+    {
+      "id": "sbk-demo1",
+      "slotId": "sup-01",
+      "studentId": "stu-01",
+      "subject": "英語",
+      "note": "欠席した回の振替をお願いします。",
+      "status": "cancelled",
+      "bookedByUserId": "u-stu-01",
+      "createdAt": "2026-07-14T10:00:00",
+      "cancelledAt": "2026-07-14T04:03:48.722Z",
+      "cancelledByUserId": "u-stu-01"
+    },
+    {
+      "id": "sbk-33d2b607",
+      "slotId": "sup-20",
+      "studentId": "stu-01",
+      "subject": "数学",
+      "note": "",
+      "status": "confirmed",
+      "bookedByUserId": "u-stu-01",
+      "createdAt": "2026-07-14T04:07:40.790Z",
+      "cancelledAt": null,
+      "cancelledByUserId": null
+    }
+  ],
   "sosAlerts": []
 }

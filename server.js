@@ -34,6 +34,8 @@ const PERIODS = { 1: ['16:00', '17:20'], 2: ['17:30', '18:50'], 3: ['19:00', '20
 const CONSULT_CATEGORIES = ['授業について', '人間関係', '講師について', '生徒について', 'ハラスメント', '贔屓や不公平', '体調・安全', 'その他'];
 const CONSULT_URGENCY = ['低', '中', '高'];
 const CONSULT_STATUS = ['未確認', '確認中', '対応中', '解決', '保留'];
+// 勉強の質問
+const QUESTION_STATUS = ['回答待ち', '講師確認中', '回答あり', '追加確認中', '解決済み'];
 
 // 指導報告の定型文（入力時間の短縮用）。科目別＋共通。
 const REPORT_TEMPLATES = {
@@ -316,7 +318,7 @@ api['GET /api/dashboard'] = async (req, res, user) => {
       absent, notices,
       presentNow, todayStudentCount: todayStudentIds.length,
       unreadNotices: unreadNoticeCount(user),
-      pending: { unreadMessages: unreadMessagesTotal(user), supplementary: null },
+      pending: { unreadMessages: unreadMessagesTotal(user), supplementary: upcomingSupplementaryCount(user) },
     });
   }
 
@@ -337,7 +339,7 @@ api['GET /api/dashboard'] = async (req, res, user) => {
       upcoming: upcoming.slice(0, 5).map((l) => lessonOut(l, maps)),
       homework, absentRecords, notices,
       unreadNotices: unreadNoticeCount(user),
-      pending: { unreadMessages: unreadMessagesTotal(user), supplementary: null },
+      pending: { unreadMessages: unreadMessagesTotal(user), supplementary: upcomingSupplementaryCount(user) },
     });
   }
 
@@ -372,7 +374,7 @@ api['GET /api/dashboard'] = async (req, res, user) => {
     notices,
     unreadNotices: unreadNoticeCount(user),
     openConsultations, unconfirmedConsultations,
-    pending: { supplementary: null, scheduleWarnings: null }, // フェーズ3〜4
+    pending: { supplementary: upcomingSupplementaryCount(user), scheduleWarnings: null }, // フェーズ3〜4
   });
 };
 
@@ -579,6 +581,8 @@ api['GET /api/notifications'] = async (req, res, user) => {
       if (n.type === 'absence_record') href = '#/records/' + n.refId;
       else if (n.type === 'consultation') href = '#/consultations/' + n.refId;
       else if (n.type === 'message' || n.type === 'message_report') href = '#/messages/' + n.refId;
+      else if (n.type === 'question') href = '#/questions/' + n.refId;
+      else if (n.type === 'supplementary') href = '#/supplementary';
       return { id: n.id, type: n.type, text: n.text, read: n.read, createdAt: n.createdAt, href };
     });
   const unread = list.filter((n) => !n.read).length;
@@ -996,7 +1000,393 @@ api['POST /api/messages/:id/forward-consultation'] = async (req, res, user, url,
   sendJson(res, 201, { consultationId: c.id });
 };
 
+// --- 勉強の質問 ---
+function teacherOf(user) { return store.db().teachers.find((t) => t.id === user.linkedId); }
+function teacherUserId(teacherId) { const u = store.db().users.find((x) => x.role === 'teacher' && x.linkedId === teacherId); return u ? u.id : null; }
+function teacherNameById(tid) { const t = store.db().teachers.find((x) => x.id === tid); return t ? t.name : null; }
+function studentGradeById(sid) { const s = store.db().students.find((x) => x.id === sid); return s ? s.grade : ''; }
+function teacherMatches(teacher, q) { return teacher && (teacher.subjects || []).includes(q.subject) && (teacher.grades || []).includes(studentGradeById(q.studentId)); }
+function isClaimable(q, teacher) { return q.routing === 'open' && !q.assignedTeacherId && teacherMatches(teacher, q); }
+function canViewQuestion(user, q) {
+  if (user.role === 'system_admin') return true;
+  if (user.role === 'classroom_admin') return q.classroomId === user.classroomId;
+  if (user.role === 'student') return q.studentUserId === user.id;
+  if (user.role === 'guardian') { const g = guardianOf(user); return !!g && g.studentIds.includes(q.studentId); }
+  if (user.role === 'teacher') { const t = teacherOf(user); return q.assignedTeacherId === user.linkedId || isClaimable(q, t); }
+  return false;
+}
+function questionsForUser(user) {
+  const d = store.db();
+  if (user.role === 'system_admin') return d.studyQuestions.slice();
+  if (user.role === 'classroom_admin') return d.studyQuestions.filter((q) => q.classroomId === user.classroomId);
+  if (user.role === 'student') return d.studyQuestions.filter((q) => q.studentUserId === user.id);
+  if (user.role === 'guardian') { const g = guardianOf(user); const set = new Set(g ? g.studentIds : []); return d.studyQuestions.filter((q) => set.has(q.studentId)); }
+  if (user.role === 'teacher') { const t = teacherOf(user); return d.studyQuestions.filter((q) => q.assignedTeacherId === user.linkedId || isClaimable(q, t)); }
+  return [];
+}
+function questionMessagesOf(qid) { return store.db().studyQuestionMessages.filter((m) => m.questionId === qid).sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1)); }
+function qUnread(q, user) {
+  const last = (q.reads && q.reads[user.id]) || '';
+  return questionMessagesOf(q.id).filter((m) => !m.deleted && m.senderUserId !== user.id && (!last || m.createdAt > last)).length;
+}
+function questionListOut(q, user) {
+  const out = { id: q.id, number: q.number, subject: q.subject, title: q.title || `（${q.subject}の質問）`, status: q.status, createdAt: q.createdAt, updatedAt: q.updatedAt, dueAt: q.dueAt || '', assignedTeacherName: q.assignedTeacherId ? teacherNameById(q.assignedTeacherId) : null, unread: qUnread(q, user), studentName: (store.db().students.find((s) => s.id === q.studentId) || {}).name };
+  if (user.role === 'teacher') { const t = teacherOf(user); out.mine = q.assignedTeacherId === user.linkedId; out.claimable = isClaimable(q, t); }
+  return out;
+}
+function questionDetailOut(q, user) {
+  const s = store.db().students.find((x) => x.id === q.studentId) || {};
+  const t = user.role === 'teacher' ? teacherOf(user) : null;
+  const msgs = questionMessagesOf(q.id).map((m) => ({ id: m.id, senderName: userNameById(m.senderUserId), senderRole: m.senderRole, kind: m.kind, createdAt: m.createdAt, deleted: !!m.deleted, mine: m.senderUserId === user.id, body: m.deleted ? '' : m.body, attachments: m.deleted ? [] : (m.attachments || []) }));
+  return {
+    id: q.id, number: q.number, subject: q.subject, unit: q.unit, title: q.title, body: q.body,
+    attempted: q.attempted, stuckPoint: q.stuckPoint, material: q.material, page: q.page, problemNo: q.problemNo,
+    dueAt: q.dueAt || '', routing: q.routing, status: q.status, attachments: q.attachments || [],
+    studentName: s.name, studentGrade: s.grade, assignedTeacherName: q.assignedTeacherId ? teacherNameById(q.assignedTeacherId) : null,
+    createdAt: q.createdAt, updatedAt: q.updatedAt, messages: msgs,
+    canAnswer: user.role === 'teacher' && q.assignedTeacherId === user.linkedId && q.status !== '解決済み',
+    canClaim: user.role === 'teacher' && isClaimable(q, t),
+    canFollowup: user.role === 'student' && q.studentUserId === user.id && q.status !== '解決済み',
+    canResolve: user.role === 'student' && q.studentUserId === user.id && q.status !== '解決済み',
+    isAdminView: isAdmin(user),
+  };
+}
+function notifyQuestionTargets(q, text) {
+  const d = store.db();
+  if (q.assignedTeacherId) { const uid = teacherUserId(q.assignedTeacherId); if (uid) pushNotification(uid, 'question', q.id, text); return; }
+  d.teachers.filter((t) => t.classroomId === q.classroomId && teacherMatches(t, q)).forEach((t) => { const uid = teacherUserId(t.id); if (uid) pushNotification(uid, 'question', q.id, text); });
+}
+
+api['GET /api/questions'] = async (req, res, user, url) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  let list = questionsForUser(user);
+  const p = url.searchParams;
+  const st = p.get('status'), sub = p.get('subject'), tea = p.get('teacher'), q = (p.get('q') || '').trim();
+  if (st) list = list.filter((x) => x.status === st);
+  if (sub) list = list.filter((x) => x.subject === sub);
+  if (tea) list = list.filter((x) => x.assignedTeacherId === tea);
+  if (q) list = list.filter((x) => (x.title || '').includes(q) || (x.body || '').includes(q));
+  list = list.sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+  const d = store.db();
+  const out = { questions: list.map((x) => questionListOut(x, user)), statuses: QUESTION_STATUS, subjects: d.subjects, role: user.role, isAdmin: isAdmin(user) };
+  if (isAdmin(user)) out.teachers = d.teachers.filter((t) => user.role === 'system_admin' || t.classroomId === user.classroomId).map((t) => ({ id: t.id, name: t.name }));
+  else if (user.role === 'student') out.teachers = d.teachers.filter((t) => t.classroomId === user.classroomId).map((t) => ({ id: t.id, name: t.name, subjects: t.subjects }));
+  sendJson(res, 200, out);
+};
+api['GET /api/questions/:id'] = async (req, res, user, url, params) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  const d = store.db();
+  const q = d.studyQuestions.find((x) => x.id === params.id);
+  if (!q || !canViewQuestion(user, q)) return sendErr(res, 404, '質問が見つかりません。');
+  if (!q.reads) q.reads = {};
+  q.reads[user.id] = new Date().toISOString();
+  store.saveSoon();
+  if (isAdmin(user)) audit.record(user, 'view_question', 'study_question', q.id, null);
+  sendJson(res, 200, { question: questionDetailOut(q, user) });
+};
+api['POST /api/questions'] = async (req, res, user) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  if (user.role !== 'student') return sendErr(res, 403, '質問を投稿できるのは生徒のみです。');
+  const b = await readBody(req);
+  const d = store.db();
+  const subject = str(b.subject, 20);
+  if (!d.subjects.includes(subject)) return sendErr(res, 400, '教科を選択してください。');
+  const body = str(b.body, 5000).trim();
+  let attachments; try { attachments = validateAttachments(b.attachments); } catch (e) { return attErr(res); }
+  if (!body && !attachments.length) return sendErr(res, 400, '質問内容（文章）または画像を入力してください。');
+  const routing = b.routing === 'assigned' ? 'assigned' : 'open';
+  let assignedTeacherId = null;
+  if (routing === 'assigned') { const tid = str(b.assignedTeacherId, 40); if (tid && d.teachers.some((t) => t.id === tid)) assignedTeacherId = tid; }
+  const now = new Date().toISOString();
+  const q = {
+    id: 'sq-' + crypto.randomUUID().slice(0, 8), number: 'Q-' + String(d.studyQuestions.length + 1).padStart(4, '0'),
+    studentId: user.linkedId, studentUserId: user.id, classroomId: user.classroomId || 'cls-hanno',
+    subject, unit: str(b.unit, 60), title: str(b.title, 120) || `${subject}の質問`, body,
+    attempted: str(b.attempted, 2000), stuckPoint: str(b.stuckPoint, 2000), material: str(b.material, 120), page: str(b.page, 20), problemNo: str(b.problemNo, 20),
+    dueAt: DATE_RE.test(str(b.dueAt, 10)) ? b.dueAt : '', routing, assignedTeacherId, status: '回答待ち', attachments,
+    createdAt: now, updatedAt: now, reads: { [user.id]: now },
+  };
+  d.studyQuestions.push(q);
+  notifyQuestionTargets(q, `新しい質問が届きました（${subject}）。`);
+  store.markModified(); store.saveSoon();
+  audit.record(user, 'create_question', 'study_question', q.id, { subject, routing });
+  sendJson(res, 201, { id: q.id, number: q.number });
+};
+api['POST /api/questions/:id/claim'] = async (req, res, user, url, params) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  if (user.role !== 'teacher') return sendErr(res, 403, '担当できるのは講師のみです。');
+  const d = store.db();
+  const q = d.studyQuestions.find((x) => x.id === params.id);
+  if (!q) return sendErr(res, 404, '質問が見つかりません。');
+  if (!isClaimable(q, teacherOf(user))) return sendErr(res, 400, 'この質問は担当できません（既に担当者がいるか、対応範囲外です）。');
+  q.assignedTeacherId = user.linkedId; q.status = '講師確認中'; q.updatedAt = new Date().toISOString();
+  const su = d.users.find((u) => u.role === 'student' && u.linkedId === q.studentId);
+  if (su) pushNotification(su.id, 'question', q.id, '質問を講師が確認しています。');
+  store.markModified(); store.saveSoon();
+  audit.record(user, 'claim_question', 'study_question', q.id, null);
+  sendJson(res, 200, { question: questionDetailOut(q, user) });
+};
+api['POST /api/questions/:id/messages'] = async (req, res, user, url, params) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  const d = store.db();
+  const q = d.studyQuestions.find((x) => x.id === params.id);
+  if (!q || !canViewQuestion(user, q)) return sendErr(res, 404, '質問が見つかりません。');
+  const isTeacher = user.role === 'teacher' && q.assignedTeacherId === user.linkedId;
+  const isOwner = user.role === 'student' && q.studentUserId === user.id;
+  if (!isTeacher && !isOwner) return sendErr(res, 403, 'この質問に投稿する権限がありません。');
+  if (q.status === '解決済み') return sendErr(res, 400, 'この質問は解決済みです。');
+  const b = await readBody(req);
+  const body = str(b.body, 5000).trim();
+  let attachments; try { attachments = validateAttachments(b.attachments); } catch (e) { return attErr(res); }
+  if (!body && !attachments.length) return sendErr(res, 400, '内容を入力してください。');
+  const kind = isTeacher ? 'answer' : 'followup';
+  const now = new Date().toISOString();
+  d.studyQuestionMessages.push({ id: 'sqm-' + crypto.randomUUID().slice(0, 8), questionId: q.id, senderUserId: user.id, senderRole: user.role, kind, body, attachments, createdAt: now, deleted: false });
+  q.updatedAt = now;
+  if (!q.reads) q.reads = {};
+  q.reads[user.id] = now;
+  if (isTeacher) { q.status = '回答あり'; const su = d.users.find((u) => u.role === 'student' && u.linkedId === q.studentId); if (su) pushNotification(su.id, 'question', q.id, '質問に回答が届きました。'); }
+  else { q.status = '追加確認中'; const uid = q.assignedTeacherId ? teacherUserId(q.assignedTeacherId) : null; if (uid) pushNotification(uid, 'question', q.id, '質問に追加の確認が届きました。'); }
+  store.markModified(); store.saveSoon();
+  audit.record(user, 'question_message', 'study_question', q.id, { kind });
+  sendJson(res, 200, { question: questionDetailOut(q, user) });
+};
+api['POST /api/questions/:id/resolve'] = async (req, res, user, url, params) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  const d = store.db();
+  const q = d.studyQuestions.find((x) => x.id === params.id);
+  if (!q) return sendErr(res, 404, '質問が見つかりません。');
+  if (!(user.role === 'student' && q.studentUserId === user.id)) return sendErr(res, 403, '解決済みにできるのは質問した生徒のみです。');
+  q.status = '解決済み'; q.updatedAt = new Date().toISOString();
+  const uid = q.assignedTeacherId ? teacherUserId(q.assignedTeacherId) : null;
+  if (uid) pushNotification(uid, 'question', q.id, '質問が解決済みになりました。');
+  store.markModified(); store.saveSoon();
+  audit.record(user, 'resolve_question', 'study_question', q.id, null);
+  sendJson(res, 200, { question: questionDetailOut(q, user) });
+};
+
 // --- フォーム用メタ情報 ---
+// ------------------------------------------------------------------
+// 補習予約（振替）: フェーズ3
+// 先生・教室が「補習可能枠」を登録し、生徒・保護者がその枠を即時予約する（ホットペッパー式）。
+// ------------------------------------------------------------------
+function mdLabel(dateStr) { const p = (dateStr || '').split('-'); return p.length === 3 ? `${Number(p[1])}/${Number(p[2])}` : dateStr; }
+function slotSubjects(slot) {
+  if (slot.subjects && slot.subjects.length) return slot.subjects.slice();
+  const t = store.db().teachers.find((x) => x.id === slot.teacherId);
+  return t ? t.subjects.slice() : [];
+}
+function activeBookingsForSlot(slotId) {
+  return store.db().supplementaryBookings.filter((b) => b.slotId === slotId && b.status === 'confirmed');
+}
+function slotOut(slot, maps) {
+  const [start, end] = PERIODS[slot.period] || ['', ''];
+  const booked = activeBookingsForSlot(slot.id).length;
+  return {
+    id: slot.id, date: slot.date, period: slot.period, start, end,
+    teacherId: slot.teacherId, teacherName: maps.teacher[slot.teacherId] || '—',
+    subjects: slotSubjects(slot), capacity: slot.capacity || 1,
+    booked, remaining: Math.max(0, (slot.capacity || 1) - booked),
+    note: slot.note || '', status: slot.status,
+  };
+}
+function supBookingOut(b, maps) {
+  const d = store.db();
+  const slot = d.supplementarySlots.find((s) => s.id === b.slotId);
+  const [start, end] = slot ? (PERIODS[slot.period] || ['', '']) : ['', ''];
+  const stu = maps.student[b.studentId] || {};
+  return {
+    id: b.id, slotId: b.slotId, studentId: b.studentId, studentName: stu.name || '—',
+    subject: b.subject, note: b.note || '', status: b.status,
+    date: slot ? slot.date : null, period: slot ? slot.period : null, start, end,
+    teacherId: slot ? slot.teacherId : null, teacherName: slot ? (maps.teacher[slot.teacherId] || '—') : '—',
+    createdAt: b.createdAt, cancelledAt: b.cancelledAt || null,
+  };
+}
+function slotDateOf(slotId) { const s = store.db().supplementarySlots.find((x) => x.id === slotId); return s ? s.date : null; }
+function studentHasConflict(studentId, date, period) {
+  const d = store.db();
+  const lessonConflict = d.lessons.some((l) => l.date === date && l.period === period && l.studentIds.includes(studentId));
+  const bookingConflict = d.supplementaryBookings.some((b) => b.status === 'confirmed' && b.studentId === studentId && (() => { const s = d.supplementarySlots.find((x) => x.id === b.slotId); return s && s.date === date && s.period === period; })());
+  return lessonConflict || bookingConflict;
+}
+function teacherHasLesson(teacherId, date, period) {
+  return store.db().lessons.some((l) => l.teacherId === teacherId && l.date === date && l.period === period);
+}
+function upcomingSupplementaryCount(user) {
+  const d = store.db(); const today = todayStr();
+  let list = d.supplementaryBookings.filter((b) => b.status === 'confirmed');
+  if (user.role === 'student' || user.role === 'guardian') { const set = new Set(studentIdsFor(user)); list = list.filter((b) => set.has(b.studentId)); }
+  else if (user.role === 'teacher') { const set = new Set(d.supplementarySlots.filter((s) => s.teacherId === user.linkedId).map((s) => s.id)); list = list.filter((b) => set.has(b.slotId)); }
+  else if (user.role === 'classroom_admin') { const set = new Set(d.students.filter((s) => s.classroomId === user.classroomId).map((s) => s.id)); list = list.filter((b) => set.has(b.studentId)); }
+  return list.filter((b) => { const dt = slotDateOf(b.slotId); return dt && dt >= today; }).length;
+}
+
+// 生徒・保護者: 予約可能な空き枠
+api['GET /api/supplementary/slots'] = async (req, res, user, url) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  if (user.role !== 'student' && user.role !== 'guardian') return sendErr(res, 403, '閲覧権限がありません。');
+  const d = store.db();
+  const maps = nameMaps();
+  const sids = studentIdsFor(user);
+  const children = sids.map((id) => { const s = maps.student[id] || {}; return { id, name: s.name, grade: s.grade, subjects: s.subjects || [] }; });
+  const today = todayStr();
+  const qStudent = url.searchParams.get('studentId');
+  const qSubject = url.searchParams.get('subject');
+  const qTeacher = url.searchParams.get('teacher');
+  const targetStudentId = (qStudent && sids.includes(qStudent)) ? qStudent : sids[0];
+  const stu = maps.student[targetStudentId] || {};
+  const classroomOpen = d.supplementarySlots.filter((s) => s.status === 'open' && s.date >= today && s.classroomId === stu.classroomId);
+  let slots = classroomOpen.filter((s) => slotOut(s, maps).remaining > 0).filter((s) => !studentHasConflict(targetStudentId, s.date, s.period));
+  if (qSubject) slots = slots.filter((s) => slotSubjects(s).includes(qSubject));
+  if (qTeacher) slots = slots.filter((s) => s.teacherId === qTeacher);
+  slots = slots.sort((a, b) => (a.date === b.date ? a.period - b.period : (a.date < b.date ? -1 : 1)));
+  const subjectSet = new Set(); classroomOpen.forEach((s) => slotSubjects(s).forEach((x) => subjectSet.add(x)));
+  sendJson(res, 200, {
+    students: children, targetStudentId,
+    subjects: [...subjectSet].sort((a, b) => d.subjects.indexOf(a) - d.subjects.indexOf(b)),
+    teachers: [...new Set(classroomOpen.map((s) => s.teacherId))].map((id) => ({ id, name: maps.teacher[id] || '—' })),
+    slots: slots.slice(0, 200).map((s) => slotOut(s, maps)),
+  });
+};
+
+// 生徒・保護者: 自分/子の予約一覧
+api['GET /api/supplementary/bookings'] = async (req, res, user) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  if (user.role !== 'student' && user.role !== 'guardian') return sendErr(res, 403, '閲覧権限がありません。');
+  const d = store.db();
+  const maps = nameMaps();
+  const set = new Set(studentIdsFor(user));
+  const list = d.supplementaryBookings.filter((b) => set.has(b.studentId)).map((b) => supBookingOut(b, maps));
+  const today = todayStr();
+  list.sort((a, b) => {
+    const au = a.status === 'confirmed' && a.date >= today, bu = b.status === 'confirmed' && b.date >= today;
+    if (au !== bu) return au ? -1 : 1;
+    return a.date === b.date ? a.period - b.period : (a.date < b.date ? -1 : 1);
+  });
+  sendJson(res, 200, { bookings: list });
+};
+
+// 生徒・保護者: 予約する（即時確定）
+api['POST /api/supplementary/bookings'] = async (req, res, user) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  if (user.role !== 'student' && user.role !== 'guardian') return sendErr(res, 403, '予約できるのは生徒・保護者のみです。');
+  const b = await readBody(req);
+  const d = store.db();
+  const slotId = str(b.slotId, 40);
+  const studentId = str(b.studentId, 40);
+  const subject = str(b.subject, 20);
+  const note = str(b.note, 500);
+  if (!studentIdsFor(user).includes(studentId)) return sendErr(res, 400, '対象の生徒を選択してください。');
+  const slot = d.supplementarySlots.find((s) => s.id === slotId);
+  if (!slot || slot.status !== 'open') return sendErr(res, 404, 'この枠は現在予約できません。');
+  const stu = d.students.find((s) => s.id === studentId);
+  if (!stu || stu.classroomId !== slot.classroomId) return sendErr(res, 400, 'この枠は予約できません。');
+  if (slot.date < todayStr()) return sendErr(res, 400, '過去の枠は予約できません。');
+  if (!slotSubjects(slot).includes(subject)) return sendErr(res, 400, '科目を選択してください。');
+  if (activeBookingsForSlot(slot.id).length >= (slot.capacity || 1)) return sendErr(res, 409, 'この枠は満席になりました。ほかの枠をお選びください。');
+  if (studentHasConflict(studentId, slot.date, slot.period)) return sendErr(res, 409, '同じ日時に授業または補習の予定があります。');
+  const booking = {
+    id: 'sbk-' + crypto.randomUUID().slice(0, 8), slotId: slot.id, studentId, subject, note,
+    status: 'confirmed', bookedByUserId: user.id, createdAt: new Date().toISOString(), cancelledAt: null, cancelledByUserId: null,
+  };
+  d.supplementaryBookings.push(booking);
+  d.meta.supplementaryTouched = true;
+  store.markModified(); store.saveSoon();
+  const tu = d.users.find((u) => u.role === 'teacher' && u.linkedId === slot.teacherId);
+  if (tu) pushNotification(tu.id, 'supplementary', booking.id, `${stu.name} さんが ${mdLabel(slot.date)} ${slot.period}限（${subject}）の補習を予約しました。`);
+  audit.record(user, 'create_supplementary_booking', 'supplementary_booking', booking.id, { slotId: slot.id, studentId });
+  sendJson(res, 201, { booking: supBookingOut(booking, nameMaps()) });
+};
+
+// 生徒・保護者・管理者: 予約キャンセル
+api['POST /api/supplementary/bookings/:id/cancel'] = async (req, res, user, url, params) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  const d = store.db();
+  const booking = d.supplementaryBookings.find((x) => x.id === params.id);
+  if (!booking) return sendErr(res, 404, '予約が見つかりません。');
+  const canCancel = ((user.role === 'student' || user.role === 'guardian') && studentIdsFor(user).includes(booking.studentId)) || isAdmin(user);
+  if (!canCancel) return sendErr(res, 403, 'キャンセルする権限がありません。');
+  if (booking.status !== 'confirmed') return sendErr(res, 400, 'この予約はすでにキャンセルされています。');
+  booking.status = 'cancelled'; booking.cancelledAt = new Date().toISOString(); booking.cancelledByUserId = user.id;
+  store.markModified(); store.saveSoon();
+  const slot = d.supplementarySlots.find((s) => s.id === booking.slotId);
+  const stu = d.students.find((s) => s.id === booking.studentId);
+  if (slot) { const tu = d.users.find((u) => u.role === 'teacher' && u.linkedId === slot.teacherId); if (tu) pushNotification(tu.id, 'supplementary', booking.id, `${stu ? stu.name : '生徒'} さんが ${mdLabel(slot.date)} ${slot.period}限の補習予約をキャンセルしました。`); }
+  audit.record(user, 'cancel_supplementary_booking', 'supplementary_booking', booking.id, null);
+  sendJson(res, 200, { booking: supBookingOut(booking, nameMaps()) });
+};
+
+// 先生・教室: 補習枠の登録
+api['POST /api/supplementary/slots'] = async (req, res, user) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  if (user.role !== 'teacher' && !isAdmin(user)) return sendErr(res, 403, '補習枠を登録する権限がありません。');
+  const b = await readBody(req);
+  const d = store.db();
+  const date = str(b.date, 10);
+  if (!DATE_RE.test(date)) return sendErr(res, 400, '日付を正しく入力してください。');
+  if (date < todayStr()) return sendErr(res, 400, '過去の日付には登録できません。');
+  const period = Number(b.period);
+  if (!PERIODS[period]) return sendErr(res, 400, '時限を選択してください。');
+  const teacherId = user.role === 'teacher' ? user.linkedId : str(b.teacherId, 40);
+  const teacher = d.teachers.find((t) => t.id === teacherId);
+  if (!teacher) return sendErr(res, 400, '担当講師を選択してください。');
+  if (user.role === 'classroom_admin' && teacher.classroomId !== user.classroomId) return sendErr(res, 403, '担当講師を選択してください。');
+  let subjects = Array.isArray(b.subjects) ? [...new Set(b.subjects.map((s) => str(s, 20)).filter((s) => teacher.subjects.includes(s)))] : [];
+  if (!subjects.length) subjects = teacher.subjects.slice();
+  const capacity = Math.min(6, Math.max(1, Number(b.capacity) || 1));
+  const note = str(b.note, 300);
+  if (teacherHasLesson(teacherId, date, period)) return sendErr(res, 409, 'その日時は通常授業が入っています。');
+  if (d.supplementarySlots.some((s) => s.status === 'open' && s.teacherId === teacherId && s.date === date && s.period === period)) return sendErr(res, 409, '同じ日時の枠がすでに登録されています。');
+  const slot = {
+    id: 'sup-' + crypto.randomUUID().slice(0, 8), classroomId: teacher.classroomId, teacherId, date, period,
+    subjects, capacity, note, status: 'open', createdByUserId: user.id, createdAt: new Date().toISOString(),
+  };
+  d.supplementarySlots.push(slot);
+  d.meta.supplementaryTouched = true;
+  store.markModified(); store.saveSoon();
+  audit.record(user, 'create_supplementary_slot', 'supplementary_slot', slot.id, { date, period, teacherId });
+  sendJson(res, 201, { slot: slotOut(slot, nameMaps()) });
+};
+
+// 先生・教室: 自分の枠と予約状況
+api['GET /api/supplementary/slots/manage'] = async (req, res, user) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  if (user.role !== 'teacher' && !isAdmin(user)) return sendErr(res, 403, '閲覧権限がありません。');
+  const d = store.db();
+  const maps = nameMaps();
+  const today = todayStr();
+  let slots = d.supplementarySlots.filter((s) => s.status === 'open' && s.date >= today);
+  if (user.role === 'teacher') slots = slots.filter((s) => s.teacherId === user.linkedId);
+  else if (user.role === 'classroom_admin') slots = slots.filter((s) => s.classroomId === user.classroomId);
+  slots = slots.sort((a, b) => (a.date === b.date ? a.period - b.period : (a.date < b.date ? -1 : 1)));
+  const out = slots.map((s) => {
+    const o = slotOut(s, maps);
+    o.bookings = activeBookingsForSlot(s.id).map((b) => ({ id: b.id, studentName: (maps.student[b.studentId] || {}).name || '—', subject: b.subject, note: b.note || '', createdAt: b.createdAt }));
+    return o;
+  });
+  let teacherOptions;
+  if (user.role === 'teacher') { const t = teacherOf(user); teacherOptions = t ? [{ id: t.id, name: t.name, subjects: t.subjects }] : []; }
+  else { let ts = d.teachers; if (user.role === 'classroom_admin') ts = ts.filter((t) => t.classroomId === user.classroomId); teacherOptions = ts.map((t) => ({ id: t.id, name: t.name, subjects: t.subjects })); }
+  sendJson(res, 200, { canPickTeacher: isAdmin(user), periods: PERIODS, teacherOptions, slots: out });
+};
+
+// 先生・教室: 枠を削除（予約が無い場合のみ）
+api['POST /api/supplementary/slots/:id/close'] = async (req, res, user, url, params) => {
+  if (!user) return sendErr(res, 401, '未ログイン');
+  if (user.role !== 'teacher' && !isAdmin(user)) return sendErr(res, 403, '権限がありません。');
+  const d = store.db();
+  const slot = d.supplementarySlots.find((s) => s.id === params.id);
+  if (!slot) return sendErr(res, 404, '枠が見つかりません。');
+  const owns = (user.role === 'teacher' && slot.teacherId === user.linkedId) || user.role === 'system_admin' || (user.role === 'classroom_admin' && slot.classroomId === user.classroomId);
+  if (!owns) return sendErr(res, 403, '権限がありません。');
+  if (activeBookingsForSlot(slot.id).length) return sendErr(res, 409, '予約が入っているため削除できません。予約者と調整してください。');
+  slot.status = 'closed';
+  store.markModified(); store.saveSoon();
+  audit.record(user, 'close_supplementary_slot', 'supplementary_slot', slot.id, null);
+  sendJson(res, 200, { ok: true });
+};
+
 api['GET /api/meta'] = async (req, res, user) => {
   if (!user) return sendErr(res, 401, '未ログイン');
   const d = store.db();
